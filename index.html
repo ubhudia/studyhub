@@ -131,8 +131,8 @@ input[type=search]{font:16px "Atkinson Hyperlegible",sans-serif;min-height:44px;
 @media(max-width:700px){.crumbs{flex:1 1 100%}.crumbs select{flex:1 1 40%;min-width:0}#subMore{display:none}#subMoreBtn{display:inline}header.more #subMore{display:inline}header.more #subMoreBtn{display:none}}
 /* themes per student */
 body{--top:#163a2b}
-body[data-student=Jaimin]{--board:#14532d;--top:#0f3a20;--acc:#facc15}
-body[data-student=Bhavin]{--board:#1e3a8a;--top:#172554;--acc:#fbbf24}
+body[data-student=Jaimin]{--dc:#15803d;--board:#14532d;--top:#0f3a20;--acc:#facc15}
+body[data-student=Bhavin]{--dc:#1d4ed8;--board:#1e3a8a;--top:#172554;--acc:#fbbf24}
 .topbar{background:var(--top)}
 .topbar select{background:var(--board);color:#fff;border-color:rgba(255,255,255,.45)}
 .topbar select option{background:var(--top);color:#fff}
@@ -179,6 +179,19 @@ body.stu #stuCrumb,body.dash #homeBtn{background:rgba(255,255,255,.18)}
 .dtests{margin:6px 0 10px;padding-left:18px}
 .slist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
 .tlink{color:var(--dc);text-underline-offset:3px}
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.stabs a{font:700 15px Lexend,sans-serif;padding:9px 16px;border-radius:99px;border:2px solid var(--dc);color:var(--dc);text-decoration:none}
+.stabs a.on{background:var(--dc);color:#fff}
+.ygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px}
+.ycard{margin:0;border-top:6px solid var(--dc)}
+.ycard h3{margin:0 0 6px}
+.ytx{margin:4px 0;font-size:14px}
+.yterms{list-style:none;padding:0;margin:10px 0 0}
+.yterms li{display:grid;grid-template-columns:76px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.yterms .yt{font-weight:700}
+.yterms li.live .yt{color:var(--dc)}
+.ygo{font:700 13px Lexend,sans-serif;background:var(--dc);color:#fff;border-radius:8px;padding:6px 10px;text-decoration:none}
+.ysoon{font-size:12px;color:var(--mute)}
 .subj{display:flex;align-items:center;gap:10px;padding:12px 14px;border:2px solid var(--line);border-left:6px solid var(--dc);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s}
 .subj:hover,.subj:focus-visible{border-color:var(--dc);box-shadow:0 4px 14px rgba(0,0,0,.12);transform:translateY(-1px);outline:none}
 .subj:active{transform:translateY(0)}
@@ -225,9 +238,10 @@ body.stu #stuCrumb,body.dash #homeBtn{background:rgba(255,255,255,.18)}
 
 <section class="band" id="stuPage"><div class="wrap">
   <div class="row" style="align-items:center"><h1 style="margin:.3em 0 0" id="stuTitle"></h1><span style="flex:1"></span><button type="button" id="stuSwitch"></button></div>
-  <p class="small">All subjects. Tap a subject to open its flashcards, quiz and mock test.</p>
-  <div class="dgrid" id="stuArea" style="grid-template-columns:minmax(0,1fr)"></div>
-  <div class="panel"><h2>What has been uploaded</h2><p>One row per subject. Change a box when you send a new document, so the next build uses it. <b>Have</b>: already used. <b>Need</b>: please find and send. <b>None</b>: the school does not give this for that subject.</p><div id="checkArea"></div></div>
+  <div class="stabs" role="tablist"><a href="#student" data-sv="student">Subjects</a><a href="#year" data-sv="year">Year plan</a><a href="#uploads" data-sv="uploads">Uploads</a></div>
+  <div id="sv-student"><div class="dgrid" id="stuArea" style="grid-template-columns:minmax(0,1fr);margin-top:0"></div></div>
+  <div id="sv-year" hidden><p class="small">What each subject covers this year, term by term, with set texts, class booklets and wider reading. Terms with an Open button have flashcards and quizzes on the hub.</p><div class="ygrid" id="yearArea"></div></div>
+  <div id="sv-uploads" hidden><div class="panel" style="margin-top:0"><h2>What has been uploaded</h2><p>One row per subject. Change a box when you send a new document, so the next build uses it. <b>Have</b>: already used. <b>Need</b>: please find and send. <b>None</b>: the school does not give this for that subject.</p><div id="checkArea"></div></div></div>
 </div></section>
 
 <header class="band"><div class="wrap">
@@ -926,7 +940,7 @@ function bindPanels(root) {
   root.querySelectorAll('a.stlink').forEach(a => a.onclick = async e => {
     e.preventDefault();
     await setStudent(a.dataset.st);
-    if (location.hash === '#student') showStudent(); else location.hash = 'student';
+    if (location.hash === '#student') showStudent('student'); else location.hash = 'student';
   });
 }
 function drawDash() {
@@ -938,15 +952,36 @@ async function setStudent(st) {
   if ($('#studentSel').value === st) return;
   $('#studentSel').value = st; fillSubjects(); fillTerms(); await pick();
 }
-function showStudent() {
+const TERMS = ['Autumn 1', 'Autumn 2', 'Spring 1', 'Spring 2', 'Summer 1', 'Summer 2'];
+function drawYear(st) {
+  const cur = (INDEX.curriculum || {})[st] || {};
+  const subs = [...new Set(INDEX.decks.filter(d => d.student === st).map(d => d.subject))].sort((a, b) => a.localeCompare(b));
+  $('#yearArea').innerHTML = subs.map(s => {
+    const ds = INDEX.decks.filter(d => d.student === st && d.subject === s).sort((a, b) => TERMS.indexOf(a.term) - TERMS.indexOf(b.term));
+    const c = cur[s] || {};
+    const tx = [['Set texts', c.set_texts], ['Class booklets', c.booklets], ['Wider reading', c.reading]].filter(x => x[1] && x[1].length)
+      .map(([k, v]) => `<p class="ytx"><b>${k}:</b> ${v.map(esc).join('; ')}</p>`).join('');
+    const rows = ds.map(d => {
+      const live = !!d.file, txt = live ? (d.units || []).join('; ') : (d.note || '').replace(/^Coming later\.\s*/, '').replace(/^Ark curriculum:\s*/, '');
+      return `<li class="${live ? 'live' : ''}"><span class="yt">${esc(d.term)}</span><span class="yd">${esc(txt) || 'To confirm'}</span>${live ? `<a href="#cards" class="go ygo" data-st="${esc(st)}" data-s="${esc(s)}" data-t="${esc(d.term)}">Open ›</a>` : '<span class="ysoon">Later</span>'}</li>`;
+    }).join('');
+    return `<div class="panel ycard"><h3>${esc(s)}</h3>${tx}<ol class="yterms">${rows}</ol></div>`;
+  }).join('');
+  bindPanels($('#yearArea'));
+}
+function showStudent(view) {
+  view = view || STUVIEW; STUVIEW = view;
   const st = $('#studentSel').value, others = [...new Set(INDEX.decks.map(d => d.student))].filter(x => x !== st);
   document.body.classList.remove('dash'); document.body.classList.add('stu'); document.body.dataset.student = st; crumbs();
   $('#stuTitle').textContent = st;
   $('#stuArea').innerHTML = studentPanel(st).replace(/<h2>.*?<\/h2>/, '');
-  bindPanels($('#stuArea')); drawChecklist();
+  bindPanels($('#stuArea')); drawChecklist(); drawYear(st);
+  ['student', 'year', 'uploads'].forEach(v => { $('#sv-' + v).hidden = v !== view; });
+  document.querySelectorAll('.stabs a').forEach(a => a.classList.toggle('on', a.dataset.sv === view));
   $('#stuSwitch').hidden = !others.length; $('#stuSwitch').textContent = others.length ? 'Switch to ' + others[0] : '';
   $('#stuSwitch').onclick = async () => { await setStudent(others[0]); showStudent(); };
 }
+let STUVIEW = 'student';
 function crumbs() { $('#stuCrumb').textContent = $('#studentSel').value; }
 async function showDash() {
   document.body.classList.remove('stu'); document.body.classList.add('dash'); document.body.dataset.student = '';
@@ -966,7 +1001,8 @@ const views = ['cards', 'quiz', 'mock', 'written', 'guide', 'print', 'progress']
 function route() {
   const h = location.hash.slice(1);
   if (h === '' || h === 'home') { showDash(); return; }
-  if (['student', 'overview', 'checklist'].includes(h)) { if (INDEX) showStudent(); return; }
+  const SV = { student: 'student', overview: 'student', year: 'year', uploads: 'uploads', checklist: 'uploads' };
+  if (SV[h]) { if (INDEX) showStudent(SV[h]); return; }
   document.body.classList.remove('dash', 'stu'); crumbs(); if (D && D.entry) document.body.dataset.student = D.entry.student;
   const v = views.includes(h) ? h : 'cards';
   views.forEach(x => $('#v-' + x).hidden = x !== v);

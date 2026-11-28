@@ -1,4 +1,158 @@
 {
+ "curriculum": {
+  "Bhavin": {
+   "English": {
+    "set_texts": [
+     "Romeo and Juliet by William Shakespeare (Autumn 2)",
+     "Animal Farm by George Orwell (Spring 2)"
+    ],
+    "reading": [
+     "The Woman in Black by Susan Hill (also linked to Spring 1 Gothic writing)",
+     "No One Is Too Small to Make a Difference by Greta Thunberg"
+    ]
+   },
+   "Maths": {
+    "booklets": [
+     "Year 8 Maths Revision List 2026 to 2027 (Sparx codes for every term)"
+    ],
+    "reading": [
+     "Professor Stewart's Cabinet of Mathematical Curiosities by Ian Stewart",
+     "The Indisputable Existence of Santa Claus by Hannah Fry"
+    ]
+   },
+   "Science": {
+    "booklets": [
+     "Autumn assessment topic list and revision sheet"
+    ],
+    "reading": [
+     "Kay's Anatomy by Adam Kay",
+     "What is Chemistry All About? by Alex Frith and Lisa Gillespie"
+    ]
+   },
+   "History": {
+    "booklets": [
+     "Booklet 1: Connected worlds, c.1600 to 1660",
+     "Booklet 2: Worlds turned upside down, c.1600 to 1660"
+    ],
+    "reading": [
+     "Cane Warriors by Alex Wheatle",
+     "Lightning Mary by Anthea Simmons"
+    ]
+   },
+   "Geography": {
+    "booklets": [
+     "Mastery booklets 1 and 2 (River Rivals, Food and Famine)"
+    ],
+    "reading": [
+     "No One Is Too Small to Make a Difference by Greta Thunberg",
+     "The Boy Who Harnessed the Wind by William Kamkwamba and Bryan Mealer"
+    ]
+   },
+   "Religious Education": {
+    "booklets": [
+     "How do we know which rules to follow? knowledge organiser and revision sheet"
+    ],
+    "reading": [
+     "Rise Up: The #Merky Story So Far by Stormzy",
+     "You Kant Make It Up by Gary Hayden"
+    ]
+   },
+   "Spanish": {
+    "booklets": [
+     "Autumn 2 revision sheet (vocabulary and grammar)"
+    ],
+    "reading": [
+     "Los Futbolísimos by Roberto Santiago",
+     "Cajas de cartón by Francisco Jiménez"
+    ]
+   },
+   "Art, Design and Technology": {
+    "booklets": [
+     "D&T knowledge organiser"
+    ],
+    "reading": [
+     "Romeo and Juliet, the graphic novel",
+     "Frankenstein, the graphic novel"
+    ]
+   },
+   "Music": {
+    "reading": [
+     "On the Come Up by Angie Thomas",
+     "Devil in the Bluebird by Jennifer Mason-Black"
+    ]
+   },
+   "Computer Science": {
+    "booklets": [
+     "Autumn 2 computing revision booklet"
+    ]
+   }
+  },
+  "Jaimin": {
+   "English": {
+    "set_texts": [
+     "Macbeth by William Shakespeare",
+     "AQA poetry anthology, one cluster (Spring 1; send which cluster)",
+     "An Inspector Calls by J. B. Priestley (Summer 1)"
+    ],
+    "booklets": [
+     "Homework booklet weeks 2 to 7 and Macbeth notes (photos)"
+    ],
+    "reading": [
+     "Hag-Seed by Margaret Atwood",
+     "A Thousand Ships by Natalie Haynes"
+    ]
+   },
+   "Maths": {
+    "reading": [
+     "Alex's Adventures in Numberland by Alex Bellos",
+     "The Math Book by Clifford Pickover"
+    ]
+   },
+   "Biology": {
+    "booklets": [
+     "Autumn 1 and 2 homework booklets"
+    ],
+    "reading": [
+     "The Disappearing Spoon by Sam Kean (science canon)",
+     "It's Catching by Jennifer Gardy (science canon)"
+    ]
+   },
+   "Chemistry": {
+    "booklets": [
+     "Autumn 1 and 2 homework booklets"
+    ],
+    "reading": [
+     "The Disappearing Spoon by Sam Kean (science canon)"
+    ]
+   },
+   "Physics": {
+    "booklets": [
+     "Autumn 1 and 2 homework booklets"
+    ],
+    "reading": [
+     "The Disappearing Spoon by Sam Kean (science canon)"
+    ]
+   },
+   "Geography": {
+    "reading": [
+     "Adventures in the Anthropocene by Gaia Vince",
+     "Green Rising by Lauren James"
+    ]
+   },
+   "Religious Studies": {
+    "reading": [
+     "Beating Guns by Shane Claiborne and Michael Martin",
+     "Amazing Muslims Who Changed the World by Burhana Islam"
+    ]
+   },
+   "Spanish": {
+    "reading": [
+     "The Happy City by Elvira Navarro",
+     "The Spanish Daughter by Lorena Hughes"
+    ]
+   }
+  }
+ },
  "checklist": {
   "items": [
    "Assessment topics",
@@ -297,6 +451,14 @@
    "date": "2026-11-30",
    "n_cards": 18,
    "level": "",
+   "units": [
+    "Free time and sports (present tense)",
+    "Role models: describing people",
+    "Weather and what I do",
+    "Plans for this weekend",
+    "Opinions, connectives and complex sentences",
+    "Shopping and clothes"
+   ],
    "pdfs": [
     {
      "label": "Long flashcards",
@@ -310,7 +472,7 @@
      "key": "quick",
      "path": "files/Bhavin_Year8_Spanish_Quick_Cards.pdf",
      "url": "https://drive.google.com/file/d/1WR8eI4OmLMG3_I_NM3VA-7Sw9BB7V11x/view",
-     "about": "53 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "61 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -359,6 +521,10 @@
    "date": "2026-11-30",
    "n_cards": 18,
    "level": "",
+   "units": [
+    "Romeo and Juliet",
+    "Opinion writing: the climate crisis"
+   ],
    "pdfs": [
     {
      "label": "Long flashcards",
@@ -372,7 +538,7 @@
      "key": "quick",
      "path": "files/Bhavin_Year8_English_Quick_Cards.pdf",
      "url": "https://drive.google.com/file/d/1Wstqhqz1rAHa_5P-Yk1G0VfqnpPxGb35/view",
-     "about": "39 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "47 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -421,6 +587,12 @@
    "date": "2026-12-01",
    "n_cards": 14,
    "level": "",
+   "units": [
+    "Accuracy and estimation",
+    "Percentages, fractions and decimals",
+    "Expressions",
+    "Sequences"
+   ],
    "pdfs": [
     {
      "label": "Long flashcards",
@@ -434,7 +606,7 @@
      "key": "quick",
      "path": "files/Bhavin_Year8_Maths_Autumn2_Quick_Cards.pdf",
      "url": null,
-     "about": "50 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "58 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -462,6 +634,14 @@
    "date": null,
    "n_cards": 14,
    "level": "",
+   "units": [
+    "Solving, forming and rearranging equations",
+    "Coordinates and straight line graphs",
+    "Inequalities on number lines",
+    "Shape properties and angles in polygons",
+    "Proportion",
+    "Real life graphs"
+   ],
    "pdfs": [
     {
      "label": "Long flashcards",
@@ -475,7 +655,7 @@
      "key": "quick",
      "path": "files/Bhavin_Year8_Maths_Spring2_Quick_Cards.pdf",
      "url": null,
-     "about": "41 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "49 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -503,6 +683,11 @@
    "date": null,
    "n_cards": 13,
    "level": "",
+   "units": [
+    "Perimeter and area",
+    "Circles",
+    "3D shapes, volume and surface area"
+   ],
    "pdfs": [
     {
      "label": "Long flashcards",
@@ -516,7 +701,7 @@
      "key": "quick",
      "path": "files/Bhavin_Year8_Maths_Summer2_Quick_Cards.pdf",
      "url": null,
-     "about": "33 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "41 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -537,6 +722,21 @@
    "date": "2026-12-03",
    "n_cards": 60,
    "level": "",
+   "units": [
+    "Tissues and organs",
+    "Acids and alkalis",
+    "Movement and pressure",
+    "Cells",
+    "Particles",
+    "Contact forces",
+    "Reproduction",
+    "Elements, atoms and compounds",
+    "Space",
+    "Interdependence",
+    "Mixtures",
+    "Energy transfers",
+    "Electric circuits"
+   ],
    "pdfs": [
     {
      "label": "Long flashcards",
@@ -599,6 +799,14 @@
    "date": "2026-11-30",
    "n_cards": 14,
    "level": "",
+   "units": [
+    "Rules and laws",
+    "The Ten Commandments",
+    "Jesus' teachings",
+    "Mitzvot (Judaism)",
+    "Shariah law (Islam)",
+    "Writing a 4 mark answer"
+   ],
    "pdfs": [
     {
      "label": "Long flashcards",
@@ -612,7 +820,7 @@
      "key": "quick",
      "path": "files/Bhavin_Year8_Religious_Education_Quick_Cards.pdf",
      "url": null,
-     "about": "45 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "53 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -661,6 +869,14 @@
    "date": "2026-11-30",
    "n_cards": 16,
    "level": "",
+   "units": [
+    "The Oba of Benin",
+    "Nur Jahan and the Mughal Empire",
+    "How historians tell Nur Jahan's story",
+    "Puritans, Elizabeth I and James I",
+    "Charles I and the Civil War",
+    "The Republic: did the Puritans transform England?"
+   ],
    "pdfs": [
     {
      "label": "Long flashcards",
@@ -674,7 +890,7 @@
      "key": "quick",
      "path": "files/Bhavin_Year8_History_Quick_Cards.pdf",
      "url": null,
-     "about": "56 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "64 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -723,6 +939,13 @@
    "date": "2026-11-30",
    "n_cards": 15,
    "level": "",
+   "units": [
+    "Water, resources and river features",
+    "The River Nile and its floodplain",
+    "Nile risks and the GERD rivalry",
+    "Food security and food consumption",
+    "Rainfall, air pressure and soils"
+   ],
    "pdfs": [
     {
      "label": "Long flashcards",
@@ -736,7 +959,7 @@
      "key": "quick",
      "path": "files/Bhavin_Year8_Geography_Quick_Cards.pdf",
      "url": null,
-     "about": "58 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "66 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -785,6 +1008,13 @@
    "date": "2026-11-30",
    "n_cards": 13,
    "level": "",
+   "units": [
+    "Files and cloud storage",
+    "Digital footprint, personal data and privacy",
+    "Ethics and computer law",
+    "Inside a computer and the fetch decode execute cycle",
+    "Networks, the internet and the web"
+   ],
    "pdfs": [
     {
      "label": "Long flashcards",
@@ -798,7 +1028,7 @@
      "key": "quick",
      "path": "files/Bhavin_Year8_Computer_Science_Quick_Cards.pdf",
      "url": null,
-     "about": "52 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "60 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -847,6 +1077,12 @@
    "date": "2026-11-30",
    "n_cards": 12,
    "level": "",
+   "units": [
+    "The djembe and its sounds",
+    "Features of West African drumming",
+    "Rhythm, notation and the musical elements",
+    "Singing and performing"
+   ],
    "pdfs": [
     {
      "label": "Long flashcards",
@@ -860,7 +1096,7 @@
      "key": "quick",
      "path": "files/Bhavin_Year8_Music_Quick_Cards.pdf",
      "url": null,
-     "about": "35 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "43 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -909,6 +1145,15 @@
    "date": "2026-11-30",
    "n_cards": 15,
    "level": "",
+   "units": [
+    "The 6 Rs and the product life cycle",
+    "Designing for a client",
+    "Timbers and resources",
+    "Systems and soldering",
+    "ACCESS FM and textiles",
+    "Isometric drawing",
+    "Art: Sarah Graham and the formal elements"
+   ],
    "pdfs": [
     {
      "label": "Long flashcards",
@@ -922,7 +1167,7 @@
      "key": "quick",
      "path": "files/Bhavin_Year8_Art,_Design_and_Technology_Quick_Cards.pdf",
      "url": null,
-     "about": "52 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "60 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -969,22 +1214,33 @@
    "file": "decks/bhavin-y8-vocab-aut2.json",
    "deck_id": "bhavin-y8-vocab-aut2",
    "date": null,
-   "n_cards": 48,
+   "n_cards": 72,
    "level": "",
+   "units": [
+    "Arguing and persuading",
+    "Gothic and atmosphere",
+    "Character and emotion",
+    "Power and history",
+    "Science and evidence",
+    "Environment and change",
+    "Animal Farm and power",
+    "Right and wrong (RE)",
+    "Energy and the planet"
+   ],
    "pdfs": [
     {
      "label": "Long flashcards",
      "key": "flashcards",
      "path": "files/Bhavin_Year8_Word_Power_Long_Flashcards.pdf",
      "url": "https://drive.google.com/file/d/121IJkTBjNS90_DqxRNXDVMFZnzg7Axzr/view",
-     "about": "48 topic cards, 4 per A4 sheet: key points, worked examples, watch outs. Sheet 1 is instructions and the plan."
+     "about": "72 topic cards, 4 per A4 sheet: key points, worked examples, watch outs. Sheet 1 is instructions and the plan."
     },
     {
      "label": "Quick cards",
      "key": "quick",
      "path": "files/Bhavin_Year8_Word_Power_Quick_Cards.pdf",
      "url": "https://drive.google.com/file/d/1kLNngnMVv3uqDJnxKz6Gd2Twxvd-NV7q/view",
-     "about": "96 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "144 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -1005,6 +1261,15 @@
    "date": "2026-12-03",
    "n_cards": 50,
    "level": "gcse",
+   "units": [
+    "The digestive system",
+    "Cells, transport and cancer",
+    "Reproduction and genetics",
+    "Biodiversity and human impact",
+    "Circulation and respiration (next unit)",
+    "Plants (later this year)",
+    "Evolution, breeding and classification (Year 11)"
+   ],
    "pdfs": [
     {
      "label": "Long flashcards",
@@ -1018,7 +1283,7 @@
      "key": "quick",
      "path": "files/Jaimin_Year10_Biology_Quick_Cards.pdf",
      "url": "https://drive.google.com/file/d/1PwK32ph6iXRo1B7J8nK2JI4I1V5Xbmtp/view",
-     "about": "137 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "145 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -1039,6 +1304,12 @@
    "date": "2026-12-03",
    "n_cards": 28,
    "level": "gcse",
+   "units": [
+    "Structure and bonding",
+    "Atoms and the periodic table",
+    "Quantitative chemistry and acids",
+    "Using resources"
+   ],
    "pdfs": [
     {
      "label": "Long flashcards",
@@ -1052,7 +1323,7 @@
      "key": "quick",
      "path": "files/Jaimin_Year10_Chemistry_Quick_Cards.pdf",
      "url": "https://drive.google.com/file/d/1KAY-guauNoedkIJCnTfQNgiffVV_ZS3_/view",
-     "about": "78 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "86 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -1073,6 +1344,13 @@
    "date": "2026-12-03",
    "n_cards": 33,
    "level": "gcse",
+   "units": [
+    "Matter",
+    "Energy resources and electricity",
+    "Internal energy and heating",
+    "Forces and motion",
+    "Waves"
+   ],
    "pdfs": [
     {
      "label": "Long flashcards",
@@ -1086,7 +1364,7 @@
      "key": "quick",
      "path": "files/Jaimin_Year10_Physics_Quick_Cards.pdf",
      "url": "https://drive.google.com/file/d/1Xy_-8JpI7OGh4CUJr-LfLdvsi0Q77hvN/view",
-     "about": "73 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "81 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -1170,6 +1448,14 @@
    "date": "2026-11-30",
    "n_cards": 22,
    "level": "gcse",
+   "units": [
+    "The paper and the mark scheme",
+    "Planning: setting, character, change, outcome",
+    "Structure for effect",
+    "Language for effect",
+    "Technical accuracy (16 marks)",
+    "Reading questions 1 to 4"
+   ],
    "pdfs": [
     {
      "label": "Long flashcards",
@@ -1183,7 +1469,7 @@
      "key": "quick",
      "path": "files/Jaimin_Year10_English_Quick_Cards.pdf",
      "url": null,
-     "about": "57 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "65 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -1225,6 +1511,16 @@
    "date": "2026-11-30",
    "n_cards": 25,
    "level": "gcse",
+   "units": [
+    "Number: primes, indices, standard form",
+    "Algebraic expressions",
+    "Surds",
+    "Equations and inequalities",
+    "Percentages",
+    "Ratio",
+    "Proportion",
+    "Sequences"
+   ],
    "pdfs": [
     {
      "label": "Long flashcards",
@@ -1238,7 +1534,7 @@
      "key": "quick",
      "path": "files/Jaimin_Year10_Maths_Quick_Cards.pdf",
      "url": null,
-     "about": "67 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "75 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -1273,6 +1569,12 @@
    "date": null,
    "n_cards": 16,
    "level": "gcse",
+   "units": [
+    "Algebra: polynomials, quadratics, simultaneous equations",
+    "Coordinate geometry: lines and circles",
+    "Calculus: differentiation and integration",
+    "Trigonometry, logarithms and the binomial expansion"
+   ],
    "pdfs": [
     {
      "label": "Long flashcards",
@@ -1286,7 +1588,7 @@
      "key": "quick",
      "path": "files/Jaimin_Year10_Additional_Maths_Quick_Cards.pdf",
      "url": null,
-     "about": "38 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "46 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -1307,6 +1609,15 @@
    "date": "2026-11-30",
    "n_cards": 22,
    "level": "gcse",
+   "units": [
+    "Islam: Sunni and Shi'a and the key beliefs",
+    "Islam: the nature of Allah",
+    "Islam: prophets and holy books",
+    "Islam: angels, predestination, life after death",
+    "Peace, justice, forgiveness, protest and terrorism",
+    "Reasons for war and the just war theory",
+    "Exam technique"
+   ],
    "pdfs": [
     {
      "label": "Long flashcards",
@@ -1320,7 +1631,7 @@
      "key": "quick",
      "path": "files/Jaimin_Year10_Religious_Studies_Quick_Cards.pdf",
      "url": null,
-     "about": "52 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "60 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -1369,6 +1680,12 @@
    "date": "2026-11-30",
    "n_cards": 21,
    "level": "gcse",
+   "units": [
+    "Media and technology",
+    "My personal world: family, relationships, friends",
+    "Grammar: three time frames",
+    "Exam skills: reading, translation, writing"
+   ],
    "pdfs": [
     {
      "label": "Long flashcards",
@@ -1382,7 +1699,7 @@
      "key": "quick",
      "path": "files/Jaimin_Year10_Spanish_Quick_Cards.pdf",
      "url": null,
-     "about": "54 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "62 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -1431,6 +1748,15 @@
    "date": "2026-12-01",
    "n_cards": 25,
    "level": "gcse",
+   "units": [
+    "Natural hazards and plate tectonics",
+    "Tectonic case studies and management",
+    "Tropical storms",
+    "UK weather hazards and climate change",
+    "Ecosystems",
+    "Hot deserts: characteristics and adaptations",
+    "Hot deserts: Thar Desert and desertification"
+   ],
    "pdfs": [
     {
      "label": "Long flashcards",
@@ -1444,7 +1770,7 @@
      "key": "quick",
      "path": "files/Jaimin_Year10_Geography_Quick_Cards.pdf",
      "url": null,
-     "about": "60 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "68 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -1493,6 +1819,14 @@
    "date": "2026-12-02",
    "n_cards": 23,
    "level": "gcse",
+   "units": [
+    "New and emerging technologies",
+    "Energy generation and storage",
+    "Modern, smart and composite materials",
+    "Systems and electronics",
+    "Mechanical devices",
+    "Materials and their working properties"
+   ],
    "pdfs": [
     {
      "label": "Long flashcards",
@@ -1506,7 +1840,7 @@
      "key": "quick",
      "path": "files/Jaimin_Year10_Design_and_Technology_Quick_Cards.pdf",
      "url": null,
-     "about": "60 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "68 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -1541,6 +1875,11 @@
    "date": "2026-12-04",
    "n_cards": 17,
    "level": "gcse",
+   "units": [
+    "Enterprise and entrepreneurship",
+    "Spotting a business opportunity",
+    "Exam technique"
+   ],
    "pdfs": [
     {
      "label": "Long flashcards",
@@ -1554,7 +1893,7 @@
      "key": "quick",
      "path": "files/Jaimin_Year10_Business_Studies_Quick_Cards.pdf",
      "url": null,
-     "about": "39 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "47 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -1601,22 +1940,33 @@
    "file": "decks/jaimin-y10-vocab-aut2.json",
    "deck_id": "jaimin-y10-vocab-aut2",
    "date": null,
-   "n_cards": 48,
+   "n_cards": 72,
    "level": "gcse",
+   "units": [
+    "Ambition and power (Macbeth)",
+    "Description and atmosphere (Language Paper 1)",
+    "Argument and viewpoint (Language Paper 2)",
+    "Society and responsibility (An Inspector Calls, RE)",
+    "Analysis verbs for essays",
+    "Science and evidence",
+    "Poetry and conflict (anthology)",
+    "An Inspector Calls",
+    "Cities and the economy (Geography, Business)"
+   ],
    "pdfs": [
     {
      "label": "Long flashcards",
      "key": "flashcards",
      "path": "files/Jaimin_Year10_Word_Power_Long_Flashcards.pdf",
      "url": "https://drive.google.com/file/d/1xBqpzJFMFBEre8bxg7S2iXICMRqGRQRN/view",
-     "about": "48 topic cards, 4 per A4 sheet: key points, worked examples, watch outs. Sheet 1 is instructions and the plan."
+     "about": "72 topic cards, 4 per A4 sheet: key points, worked examples, watch outs. Sheet 1 is instructions and the plan."
     },
     {
      "label": "Quick cards",
      "key": "quick",
      "path": "files/Jaimin_Year10_Word_Power_Quick_Cards.pdf",
      "url": "https://drive.google.com/file/d/1nc8IKr_1YWwalnbmsrDtFNbgk4WbQtXP/view",
-     "about": "96 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "144 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
