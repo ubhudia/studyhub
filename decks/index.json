@@ -818,21 +818,21 @@
     {
      "label": "Long flashcards",
      "key": "flashcards",
-     "path": "files/Bhavin_Year8_Religious_Education_Long_Flashcards.pdf",
+     "path": "files/Bhavin_Year8_Religious_Education_Autumn2_Long_Flashcards.pdf",
      "url": null,
      "about": "14 topic cards, 4 per A4 sheet: key points, worked examples, watch outs, grade 9 tips. Sheet 1 is instructions and the plan."
     },
     {
      "label": "Quick cards",
      "key": "quick",
-     "path": "files/Bhavin_Year8_Religious_Education_Quick_Cards.pdf",
+     "path": "files/Bhavin_Year8_Religious_Education_Autumn2_Quick_Cards.pdf",
      "url": null,
      "about": "53 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
      "key": "guide",
-     "path": "files/Bhavin_Year8_Religious_Education_Revision_Guide.pdf",
+     "path": "files/Bhavin_Year8_Religious_Education_Autumn2_Revision_Guide.pdf",
      "url": null,
      "about": "Every topic in full, summary cards, exam technique, key terms table, written questions with space to answer, mark schemes at the back. Single or double-sided both work."
     }
@@ -843,7 +843,44 @@
    "subject": "Religious Education",
    "term": "Spring 1",
    "year": "Year 8",
-   "note": "Coming later. Ark curriculum: Can we ever justify the death penalty? Where does goodness come from, Utilitarianism, Situation Ethics, Kantian Ethics."
+   "file": "decks/bhavin-y8-re-spr1.json",
+   "deck_id": "bhavin-y8-re-spr1",
+   "date": null,
+   "when": "Date to be confirmed by school",
+   "n_cards": 18,
+   "level": "",
+   "units": [
+    "The death penalty: what it is and where it is used",
+    "Aims of punishment and arguments for and against",
+    "Religious views on the death penalty",
+    "Where does goodness come from?",
+    "Utilitarianism",
+    "Situation Ethics",
+    "Kantian ethics"
+   ],
+   "pdfs": [
+    {
+     "label": "Long flashcards",
+     "key": "flashcards",
+     "path": "files/Bhavin_Year8_Religious_Education_Spring1_Long_Flashcards.pdf",
+     "url": null,
+     "about": "18 topic cards, 4 per A4 sheet: key points, worked examples, watch outs, grade 9 tips. Sheet 1 is instructions and the plan."
+    },
+    {
+     "label": "Quick cards",
+     "key": "quick",
+     "path": "files/Bhavin_Year8_Religious_Education_Spring1_Quick_Cards.pdf",
+     "url": null,
+     "about": "49 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+    },
+    {
+     "label": "Revision guide",
+     "key": "guide",
+     "path": "files/Bhavin_Year8_Religious_Education_Spring1_Revision_Guide.pdf",
+     "url": null,
+     "about": "Every topic in full, summary cards, exam technique, key terms table, written questions with space to answer, mark schemes at the back. Single or double-sided both work."
+    }
+   ]
   },
   {
    "student": "Bhavin",
@@ -1642,21 +1679,21 @@
     {
      "label": "Long flashcards",
      "key": "flashcards",
-     "path": "files/Jaimin_Year10_Religious_Studies_Long_Flashcards.pdf",
+     "path": "files/Jaimin_Year10_Religious_Studies_Autumn2_Long_Flashcards.pdf",
      "url": null,
      "about": "22 topic cards, 4 per A4 sheet: key points, worked examples, watch outs, grade 9 tips. Sheet 1 is instructions and the plan."
     },
     {
      "label": "Quick cards",
      "key": "quick",
-     "path": "files/Jaimin_Year10_Religious_Studies_Quick_Cards.pdf",
+     "path": "files/Jaimin_Year10_Religious_Studies_Autumn2_Quick_Cards.pdf",
      "url": null,
      "about": "60 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
      "key": "guide",
-     "path": "files/Jaimin_Year10_Religious_Studies_Revision_Guide.pdf",
+     "path": "files/Jaimin_Year10_Religious_Studies_Autumn2_Revision_Guide.pdf",
      "url": null,
      "about": "Every topic in full, summary cards, exam technique, key terms table, written questions with space to answer, mark schemes at the back. Single or double-sided both work."
     }
@@ -1667,7 +1704,42 @@
    "subject": "Religious Studies",
    "term": "Spring 1",
    "year": "Year 10",
-   "note": "Coming later. Ark curriculum: Holy war, weapons of mass destruction, reconciliation, victims of war."
+   "file": "decks/jaimin-y10-re-spr1.json",
+   "deck_id": "jaimin-y10-re-spr1",
+   "date": null,
+   "when": "Date to be confirmed by school",
+   "n_cards": 13,
+   "level": "gcse",
+   "units": [
+    "Holy war and religion as a cause of war",
+    "Nuclear weapons, deterrence and weapons of mass destruction",
+    "Peacemaking and reconciliation",
+    "Helping victims of war",
+    "Exam technique"
+   ],
+   "pdfs": [
+    {
+     "label": "Long flashcards",
+     "key": "flashcards",
+     "path": "files/Jaimin_Year10_Religious_Studies_Spring1_Long_Flashcards.pdf",
+     "url": null,
+     "about": "13 topic cards, 4 per A4 sheet: key points, worked examples, watch outs, grade 9 tips. Sheet 1 is instructions and the plan."
+    },
+    {
+     "label": "Quick cards",
+     "key": "quick",
+     "path": "files/Jaimin_Year10_Religious_Studies_Spring1_Quick_Cards.pdf",
+     "url": null,
+     "about": "45 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+    },
+    {
+     "label": "Revision guide",
+     "key": "guide",
+     "path": "files/Jaimin_Year10_Religious_Studies_Spring1_Revision_Guide.pdf",
+     "url": null,
+     "about": "Every topic in full, summary cards, exam technique, key terms table, written questions with space to answer, mark schemes at the back. Single or double-sided both work."
+    }
+   ]
   },
   {
    "student": "Jaimin",

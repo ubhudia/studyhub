@@ -284,6 +284,7 @@ body.stu #stuCrumb,body.dash #homeBtn{background:rgba(255,255,255,.18)}
 <section id="v-progress" hidden>
   <div class="panel"><h2>Topics I have studied</h2><p>Untick a topic you have not been taught yet. Its cards move to the <b>Not studied yet</b> box and it is left out of quizzes and the mock. Tick it when you have covered it in class.</p><div class="topics" id="topicList"></div></div>
   <div class="panel"><h2>Test mark</h2><p class="small">Add the mark when the test comes back. It shows on Home next to this subject and syncs to every device.</p>
+    <div class="row"><label>Test <select id="resDeck"></select></label></div>
     <div class="row"><label>Mark <input id="resMark" type="number" min="0" inputmode="numeric" style="width:6em"></label><label>out of <input id="resOut" type="number" min="1" inputmode="numeric" style="width:6em"></label><button class="main" id="resSave">Save mark</button><button id="resClear">Clear</button><span class="small" id="resMsg" role="status"></span></div></div>
   <div class="panel"><h2>How you are doing by unit</h2><p class="small">From quiz and mock answers on this device.</p><div id="unitStats"></div></div>
   <div class="panel"><h2>Plan</h2><div id="plan"></div></div>
@@ -476,7 +477,7 @@ function fillTerms(want) {
   const ds = INDEX.decks.filter(d => d.student === $('#studentSel').value && d.subject === $('#subjectSel').value);
   $('#termSel').innerHTML = ds.map(d => `<option value="${esc(d.term)}">${esc(d.year + ' ' + d.term)}${d.file ? '' : ' (coming soon)'}</option>`).join('');
   if (want && ds.some(d => d.term === want)) $('#termSel').value = want;
-  else if (ds.some(d => d.file)) $('#termSel').value = ds.find(d => d.file).term;
+  else if (ds.some(d => d.file)) $('#termSel').value = currentDeck(ds.filter(d => d.file)).term;
   $('#termSel').hidden = ds.length < 2;
 }
 async function pick() {
@@ -544,7 +545,7 @@ function drawHeader() {
   if (a.date) {
     const exam = new Date(a.date + 'T09:00:00'), left = Math.ceil((exam - new Date()) / 864e5);
     $('#subMain').textContent = a.name + ': ' + (a.when || exam.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'})) + (left > 1 ? ' (' + left + ' days to go).' : left === 1 ? ' (tomorrow).' : left === 0 ? ' (today).' : ' (done).') + (left < 0 ? (S.result ? ' Mark: ' + S.result.mark + ' out of ' + S.result.out + '.' : ' Add the mark on the Progress tab.') : '');
-  } else $('#subMain').textContent = a.name + '.';
+  } else $('#subMain').textContent = a.name + (a.when ? ': ' + a.when : '') + '.';
   $('#subMore').textContent = a.weighting || ''; $('#subMoreBtn').hidden = !a.weighting;
   const counts = [0,0,0,0,0,0], dueBy = [0,0,0,0,0,0];
   D.cards.forEach(c => { const b = S.boxes[c.id]; if (b === 0) counts[0]++; else if (b) { counts[b]++; if (due(c)) dueBy[b]++; } });
@@ -912,14 +913,28 @@ $('#resetYes').onclick = () => {
 function renderAll(keepView) { clearInterval(timerId); drawHeader(); cardIntro(); quizIntro(); mockIntro(); drawWritten(); vocabIntro(); drawGuide(); drawDownloads(); drawTopics(); drawStats(); drawPlan(); drawChecklist(); }
 
 /* ---------- dashboard (landing page, both students) */
-function drawResult() {
-  const r = S.result; $('#resMark').value = r ? r.mark : ''; $('#resOut').value = r ? r.out : ((D.assessment && D.assessment.marks) || ''); $('#resMsg').textContent = r ? 'Saved: ' + r.mark + ' out of ' + r.out + ' (' + Math.round(100 * r.mark / r.out) + '%).' : '';
+function drawResult(keep) {
+  const t = today(), ds = INDEX.decks.filter(d => d.student === D.student && d.subject === D.subject && d.file && ((d.date && d.date <= t) || d.deck_id === D.deck_id));
+  const get = id => id === D.deck_id ? S : (store.get('leitner-' + id) || {boxes: {}, seen: {}, stats: {}});
+  const put = (id, v) => { if (id === D.deck_id) { S = v; save(); } else { v.ts = Date.now(); store.set('leitner-' + id, v); ghQueue(); } };
+  if (!keep) { const open = ds.filter(d => d.date && d.date <= t && !get(d.deck_id).result).sort((a, b) => b.date.localeCompare(a.date))[0];
+    $('#resDeck').innerHTML = ds.map(d => `<option value="${esc(d.deck_id)}">${esc(d.term)}${d.date ? ' (' + fmtDate(d.date) + ')' : ''}</option>`).join('');
+    $('#resDeck').value = (open || ds.find(d => d.deck_id === D.deck_id) || ds[0]).deck_id; }
+  const id = $('#resDeck').value, r = get(id).result;
+  $('#resMark').value = r ? r.mark : ''; $('#resOut').value = r ? r.out : ''; $('#resMsg').textContent = r ? 'Saved: ' + r.mark + ' out of ' + r.out + ' (' + Math.round(100 * r.mark / r.out) + '%).' : '';
+  $('#resDeck').onchange = () => drawResult(true);
   $('#resSave').onclick = () => { const m = +$('#resMark').value, o = +$('#resOut').value;
     if (!$('#resMark').value || !o || m < 0 || m > o) { $('#resMsg').textContent = 'Enter a mark between 0 and the total.'; return; }
-    S.result = {mark: m, out: o, date: today()}; save(); drawResult(); drawHeader(); };
-  $('#resClear').onclick = () => { delete S.result; save(); drawResult(); drawHeader(); };
+    const v = get(id); v.result = {mark: m, out: o, date: t}; put(id, v); drawResult(true); drawHeader(); };
+  $('#resClear').onclick = () => { const v = get(id); delete v.result; put(id, v); drawResult(true); drawHeader(); };
 }
 const COLS = {Bhavin: '#1d4ed8', Jaimin: '#15803d'};
+// The deck to show for a subject: the next dated test, else the earliest term whose test has not passed (or has no date yet), else the latest.
+function currentDeck(ds) {
+  const t = today(), ord = d => ['Autumn 1', 'Autumn 2', 'Spring 1', 'Spring 2', 'Summer 1', 'Summer 2'].indexOf(d.term);
+  const byTerm = ds.slice().sort((a, b) => ord(a) - ord(b));
+  return byTerm.filter(d => d.date && d.date >= t)[0] || byTerm.filter(d => !d.date || d.date >= t)[0] || byTerm[byTerm.length - 1];
+}
 function deckSummary(d) {
   const v = store.get('leitner-' + d.deck_id); const r = {total: d.n_cards || 0, learnt: 0, learning: 0, due: 0, right: 0, answered: 0};
   if (!v || v.reset) return r;
@@ -937,7 +952,7 @@ function studentPanel(st) {
     const ds = live.filter(d => d.subject === s);
     const next = ds.filter(d => d.date && d.date >= t).sort((a, b) => a.date.localeCompare(b.date))[0];
     const last = ds.filter(d => d.date && d.date < t).sort((a, b) => b.date.localeCompare(a.date))[0];
-    const cur = next || ds.find(d => store.get('leitner-' + d.deck_id)) || ds[0], x = deckSummary(cur);
+    const cur = next || currentDeck(ds), x = deckSummary(cur);
     const res = last ? deckSummary(last).result : null;
     return Object.assign({s, next, last, res, term: cur.term}, x);
   });
