@@ -179,6 +179,7 @@ body.stu #stuCrumb,body.dash #homeBtn{background:rgba(255,255,255,.18)}
 .dtests{margin:6px 0 10px;padding-left:18px}
 .slist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
 .tlink{color:var(--dc);text-underline-offset:3px}
+.say{font:700 12px Lexend,sans-serif;padding:3px 9px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);vertical-align:middle;cursor:pointer}
 .stabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
 .stabs a{font:700 15px Lexend,sans-serif;padding:9px 16px;border-radius:99px;border:2px solid var(--dc);color:var(--dc);text-decoration:none}
 .stabs a.on{background:var(--dc);color:#fff}
@@ -282,6 +283,8 @@ body.stu #stuCrumb,body.dash #homeBtn{background:rgba(255,255,255,.18)}
 </section>
 <section id="v-progress" hidden>
   <div class="panel"><h2>Topics I have studied</h2><p>Untick a topic you have not been taught yet. Its cards move to the <b>Not studied yet</b> box and it is left out of quizzes and the mock. Tick it when you have covered it in class.</p><div class="topics" id="topicList"></div></div>
+  <div class="panel"><h2>Test mark</h2><p class="small">Add the mark when the test comes back. It shows on Home next to this subject and syncs to every device.</p>
+    <div class="row"><label>Mark <input id="resMark" type="number" min="0" inputmode="numeric" style="width:6em"></label><label>out of <input id="resOut" type="number" min="1" inputmode="numeric" style="width:6em"></label><button class="main" id="resSave">Save mark</button><button id="resClear">Clear</button><span class="small" id="resMsg" role="status"></span></div></div>
   <div class="panel"><h2>How you are doing by unit</h2><p class="small">From quiz and mock answers on this device.</p><div id="unitStats"></div></div>
   <div class="panel"><h2>Plan</h2><div id="plan"></div></div>
   <div class="panel"><h2>Settings</h2>
@@ -540,7 +543,7 @@ function drawHeader() {
   const a = D.assessment;
   if (a.date) {
     const exam = new Date(a.date + 'T09:00:00'), left = Math.ceil((exam - new Date()) / 864e5);
-    $('#subMain').textContent = a.name + ': ' + exam.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'}) + (left > 1 ? ' (' + left + ' days to go).' : left === 1 ? ' (tomorrow).' : '.');
+    $('#subMain').textContent = a.name + ': ' + (a.when || exam.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'})) + (left > 1 ? ' (' + left + ' days to go).' : left === 1 ? ' (tomorrow).' : left === 0 ? ' (today).' : ' (done).') + (left < 0 ? (S.result ? ' Mark: ' + S.result.mark + ' out of ' + S.result.out + '.' : ' Add the mark on the Progress tab.') : '');
   } else $('#subMain').textContent = a.name + '.';
   $('#subMore').textContent = a.weighting || ''; $('#subMoreBtn').hidden = !a.weighting;
   const counts = [0,0,0,0,0,0], dueBy = [0,0,0,0,0,0];
@@ -645,7 +648,7 @@ function showCard() {
   }
   const c = queue[qi], box = c.quick || c.term ? null : S.boxes[c.id];
   const review = sessionMode === 'review';
-  area.innerHTML = `<div class="qhead"><span class="small">Card ${qi + 1} of ${queue.length}${review && box ? ' · now in Box ' + box : ' · practice only'}</span><span class="ctl"><button id="cardsQuit">Back</button></span></div><div class="bar" style="margin-top:8px"><i style="width:${100 * qi / queue.length}%"></i></div><div style="margin-top:14px">${cardHTML(c, flipped)}</div>` +
+  area.innerHTML = `<div class="qhead"><span class="small">Card ${qi + 1} of ${queue.length}${review && box ? ' · now in Box ' + box : ' · practice only'}</span><span class="ctl"><button id="cardsQuit">Back</button></span></div><div class="bar" style="margin-top:8px"><i style="width:${100 * qi / queue.length}%"></i></div><div style="margin-top:14px">${cardHTML(c, flipped)}</div>${c.term && flipped ? `<div class="row">${sayBtn(c.v.word)}</div>` : ''}` +
     (flipped ? `<div class="row"><button class="main" id="gotIt">I got it right</button><button id="notYet">Not yet</button>${review ? '<button id="notStudied">Not studied this yet</button>' : ''}</div><p class="small">${review ? `Right: moves to Box ${Math.min(5, (box || 1) + 1)}. Not yet: back to Box 1, and you see it again at the end. Not studied this yet: moves to the Not studied yet box until you are taught it.` : 'Practice cards stay where they are.'}</p>`
       : `<div class="row"><button class="main" id="flip">Turn over</button>${review ? '<button id="notStudied">Not studied this yet</button>' : ''}</div><p class="small">Say your answer out loud first, then turn over.</p>`) + '<p class="small keys">Keys: Space turns over, 1 means right, 2 means not yet.</p>';
   $('#cardsQuit').onclick = () => { cardIntro(); drawHeader(); };
@@ -696,6 +699,9 @@ function record(u, ok) { const s = S.stats[u] || [0, 0]; s[0] += ok ? 1 : 0; s[1
 function quizIntro() {
   $('#quizArea').innerHTML = `<h2>Topic quiz</h2><p>Pick one or more units. You get 10 questions, with the answer and a reason after each one. If a question is on something you have not been taught yet, press <b>Not studied this yet</b> and it will not count.</p><div class="unitgrid" id="quizUnits"></div><div class="row"><button class="main" id="startQuiz">Start topic quiz</button>${(D.vocab || []).length ? `<button id="termQuiz">${VL()} quiz</button>` : ''}</div><p class="small" id="quizMsg"></p>`;
   if ($('#termQuiz')) $('#termQuiz').onclick = startVocabQuiz;
+  const miss = D.mcq.filter(q => (S.miss || {})[q.q]);
+  if (miss.length) { const b = document.createElement('div'); b.className = 'panel'; b.style.margin = '0 0 14px'; b.innerHTML = `<h3 style="margin-top:0">My mistakes: ${miss.length}</h3><p class="small">Questions you got wrong in a quiz or mock. Get one right here and it leaves the list.</p><button class="main" id="missQuiz">Retry my mistakes</button>`; $('#quizArea').prepend(b);
+    $('#missQuiz').onclick = () => { lastSet = () => shuffle(D.mcq.filter(q => (S.miss || {})[q.q])).slice(0, 15); startQuiz(lastSet(), 'quiz'); }; }
   picker($('#quizUnits'), false);
   $('#startQuiz').onclick = () => { const u = chosen($('#quizUnits')); if (!u.length) { $('#quizMsg').textContent = 'Tick at least one unit first.'; return; } lastSet = () => shuffle(D.mcq.filter(q => u.includes(q.u))).slice(0, 10); startQuiz(lastSet(), 'quiz'); };
 }
@@ -736,6 +742,7 @@ function choose(i) {
   if (answered) return; answered = true;
   const q = Q[qn], ok = q.opts[i] === q.a; if (ok) score++;
   record(q.u, ok); results.push({q, pick: q.opts[i], ok});
+  S.miss = S.miss || {}; if (!ok) S.miss[q.q] = 1; else if (S.miss[q.q]) delete S.miss[q.q]; save();
   const btns = area().querySelectorAll('.opt');
   if (mode === 'mock') { btns[i].style.borderColor = 'var(--acc)'; setTimeout(next, 250); return; }
   btns.forEach((b, j) => { if (q.opts[j] === q.a) b.classList.add('right'); else if (j === i) b.classList.add('wrong'); });
@@ -797,9 +804,13 @@ function vocabIntro() {
   $('#vquiz').onclick = () => { location.hash = 'quiz'; startVocabQuiz(); toWork(); };
   $('#vcards').onclick = () => startSession(shuffle(V.filter(v => !S.known[v.word]).concat(V.filter(v => S.known[v.word]))).map(v => ({term: true, v, unit: 'TERM'})), 'practise');
 }
+const isES = () => /Spanish/.test(D.subject);
+function say(t) { try { const u = new SpeechSynthesisUtterance(t); u.lang = 'es-ES'; u.rate = 0.9; const v = speechSynthesis.getVoices().find(x => /^es/i.test(x.lang)); if (v) u.voice = v; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { e.preventDefault(); say(b.dataset.say); } });
+const sayBtn = t => isES() && 'speechSynthesis' in window ? `<button class="say" data-say="${esc(t)}" aria-label="Hear it in Spanish">Hear it</button>` : '';
 function drawVocabGrid() {
   const f = vfilter.toLowerCase();
-  $('#vgrid').innerHTML = (D.vocab || []).filter(v => !f || (v.word + ' ' + v.meaning + ' ' + v.synonyms.join(' ')).toLowerCase().includes(f)).map(v => `<div class="vcard${S.known[v.word] ? ' k' : ''}"><button class="known" data-v="${esc(v.word)}">${S.known[v.word] ? 'Known ✓' : 'Mark known'}</button><h4>${esc(v.word)}</h4><span class="t">${esc(v.type)}</span><p>${esc(v.meaning)}</p><p><b>Synonyms:</b> ${esc(v.synonyms.join(', '))}</p>${v.antonyms.length ? `<p><b>Antonyms:</b> ${esc(v.antonyms.join(', '))}</p>` : ''}<p><i>${esc(v.example)}</i></p>${v.hook ? `<p class="small"><b>Hook:</b> ${esc(v.hook)}</p>` : ''}</div>`).join('') || '<p>No matching words.</p>';
+  $('#vgrid').innerHTML = (D.vocab || []).filter(v => !f || (v.word + ' ' + v.meaning + ' ' + v.synonyms.join(' ')).toLowerCase().includes(f)).map(v => `<div class="vcard${S.known[v.word] ? ' k' : ''}"><button class="known" data-v="${esc(v.word)}">${S.known[v.word] ? 'Known ✓' : 'Mark known'}</button><h4>${esc(v.word)} ${sayBtn(v.word)}</h4><span class="t">${esc(v.type)}</span><p>${esc(v.meaning)}</p><p><b>Synonyms:</b> ${esc(v.synonyms.join(', '))}</p>${v.antonyms.length ? `<p><b>Antonyms:</b> ${esc(v.antonyms.join(', '))}</p>` : ''}<p><i>${esc(v.example)}</i> ${sayBtn(v.example)}</p>${v.hook ? `<p class="small"><b>Hook:</b> ${esc(v.hook)}</p>` : ''}</div>`).join('') || '<p>No matching words.</p>';
   document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { const w = b.dataset.v; S.known[w] = !S.known[w]; save(); vocabIntro(); });
 }
 let VQ = [], vn = 0, vscore = 0;
@@ -901,6 +912,13 @@ $('#resetYes').onclick = () => {
 function renderAll(keepView) { clearInterval(timerId); drawHeader(); cardIntro(); quizIntro(); mockIntro(); drawWritten(); vocabIntro(); drawGuide(); drawDownloads(); drawTopics(); drawStats(); drawPlan(); drawChecklist(); }
 
 /* ---------- dashboard (landing page, both students) */
+function drawResult() {
+  const r = S.result; $('#resMark').value = r ? r.mark : ''; $('#resOut').value = r ? r.out : ((D.assessment && D.assessment.marks) || ''); $('#resMsg').textContent = r ? 'Saved: ' + r.mark + ' out of ' + r.out + ' (' + Math.round(100 * r.mark / r.out) + '%).' : '';
+  $('#resSave').onclick = () => { const m = +$('#resMark').value, o = +$('#resOut').value;
+    if (!$('#resMark').value || !o || m < 0 || m > o) { $('#resMsg').textContent = 'Enter a mark between 0 and the total.'; return; }
+    S.result = {mark: m, out: o, date: today()}; save(); drawResult(); drawHeader(); };
+  $('#resClear').onclick = () => { delete S.result; save(); drawResult(); drawHeader(); };
+}
 const COLS = {Bhavin: '#1d4ed8', Jaimin: '#15803d'};
 function deckSummary(d) {
   const v = store.get('leitner-' + d.deck_id); const r = {total: d.n_cards || 0, learnt: 0, learning: 0, due: 0, right: 0, answered: 0};
@@ -908,6 +926,7 @@ function deckSummary(d) {
   const iv = INTERVALS[v.sched] || INTERVALS.short;
   Object.entries(v.boxes || {}).forEach(([id, b]) => { if (b >= 5) r.learnt++; else if (b > 0) r.learning++; if (b > 0 && daysSince((v.seen || {})[id]) >= iv[b]) r.due++; });
   Object.values(v.stats || {}).forEach(([a, b]) => { r.right += a; r.answered += b; });
+  r.result = v.result || null; r.miss = Object.keys(v.miss || {}).length;
   return r;
 }
 const fmtDate = x => new Date(x + 'T09:00').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'});
@@ -917,18 +936,20 @@ function studentPanel(st) {
   const subs = [...new Set(live.map(d => d.subject))].sort((a, b) => a.localeCompare(b)).map(s => {
     const ds = live.filter(d => d.subject === s);
     const next = ds.filter(d => d.date && d.date >= t).sort((a, b) => a.date.localeCompare(b.date))[0];
+    const last = ds.filter(d => d.date && d.date < t).sort((a, b) => b.date.localeCompare(a.date))[0];
     const cur = next || ds.find(d => store.get('leitner-' + d.deck_id)) || ds[0], x = deckSummary(cur);
-    return Object.assign({s, next, term: cur.term}, x);
+    const res = last ? deckSummary(last).result : null;
+    return Object.assign({s, next, last, res, term: cur.term}, x);
   });
   const T = k => subs.reduce((a, x) => a + x[k], 0), pc = T('answered') ? Math.round(100 * T('right') / T('answered')) + '%' : 'none yet';
   const tests = subs.filter(x => x.next).sort((a, b) => a.next.date.localeCompare(b.next.date)).slice(0, 5);
   const days = x => { const n = Math.round((Date.parse(x) - Date.parse(t)) / 864e5); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days'; };
   return `<div class="dcol" style="--dc:${COLS[st] || 'var(--board)'}"><h2><a href="#student" class="stlink" data-st="${esc(st)}">${esc(st)}</a></h2>
     <div class="dtot"><div><b>${streakCount(st)}</b><span>day streak</span></div><div><b>${T('due')}</b><span>cards due today</span></div><div><b>${T('learnt')} / ${T('total')}</b><span>cards learnt (Box 5)</span></div><div><b>${T('right')} / ${T('answered')}</b><span>quiz answers right (${pc})</span></div></div>
-    <h3 style="margin:.6em 0 .2em">Next tests</h3>${tests.length ? `<ul class="dtests">${tests.map(x => `<li><a href="#cards" class="go tlink" data-st="${esc(st)}" data-s="${esc(x.s)}" data-t="${esc(x.term)}"><b>${esc(x.s)}</b></a>: ${fmtDate(x.next.date)} (${days(x.next.date)})</li>`).join('')}</ul>` : '<p class="small">No test dates set.</p>'}
+    <h3 style="margin:.6em 0 .2em">Next tests</h3>${tests.length ? `<ul class="dtests">${tests.map(x => `<li><a href="#cards" class="go tlink" data-st="${esc(st)}" data-s="${esc(x.s)}" data-t="${esc(x.term)}"><b>${esc(x.s)}</b></a>: ${x.next.when ? esc(x.next.when) : fmtDate(x.next.date)} (${days(x.next.date)})</li>`).join('')}</ul>` : '<p class="small">No test dates set.</p>'}
     <h3 style="margin:.8em 0 .1em">Subjects</h3><p class="small" style="margin:0 0 8px">Tap a subject to open its cards, quiz and mock test.</p>
     <div class="slist">${subs.map(x => { const pcx = x.total ? Math.round(100 * x.learnt / x.total) : 0;
-      const meta = [x.next ? 'Test ' + fmtDate(x.next.date) : '', x.learnt + ' of ' + x.total + ' learnt', x.answered ? 'quiz ' + Math.round(100 * x.right / x.answered) + '%' : ''].filter(Boolean).join(' · ');
+      const meta = [x.next ? 'Test ' + fmtDate(x.next.date) : '', x.res ? 'Mark ' + x.res.mark + '/' + x.res.out + ' (' + Math.round(100 * x.res.mark / x.res.out) + '%)' : x.last ? 'Test done: add the mark' : '', x.learnt + ' of ' + x.total + ' learnt', x.answered ? 'quiz ' + Math.round(100 * x.right / x.answered) + '%' : ''].filter(Boolean).join(' · ');
       return `<a href="#cards" class="go subj" data-st="${esc(st)}" data-s="${esc(x.s)}" data-t="${esc(x.term)}"><span class="sx"><b>${esc(x.s)}</b><span class="sm">${esc(meta)}</span><span class="sbar"><i style="width:${pcx}%"></i></span></span>${x.due ? `<span class="due">${x.due} due</span>` : ''}<span class="open" aria-hidden="true">Open ›</span></a>`; }).join('')}</div></div>`;
 }
 function bindPanels(root) {
@@ -1007,7 +1028,7 @@ function route() {
   const v = views.includes(h) ? h : 'cards';
   views.forEach(x => $('#v-' + x).hidden = x !== v);
   if (v === 'progress' && D) { drawStats(); drawPlan(); }
-  if (v === 'progress') { $('#resetWho').textContent = $('#studentSel').value; $('#resetAsk').hidden = true; }
+  if (v === 'progress') { $('#resetWho').textContent = $('#studentSel').value; $('#resetAsk').hidden = true; drawResult(); }
   document.querySelectorAll('nav a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
 }
 addEventListener('hashchange', route);
