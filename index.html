@@ -150,6 +150,7 @@ header h1{font-size:clamp(24px,3.6vw,34px)}
 .step h3{margin:0;font-size:17px}.step p{font-size:14px}
 .how{margin-top:14px;color:#e3efe7}.how summary{cursor:pointer;font:700 14px Lexend,sans-serif;color:#fff}
 .how .boxes{margin-top:10px}
+.panel .how{color:var(--ink)}.panel .how summary{color:var(--dc);text-decoration:underline;text-underline-offset:3px}
 nav .wrap{gap:4px;padding-block:8px}
 nav a{padding:8px 14px;border-radius:99px;border-bottom:0}
 nav a[aria-current=page]{background:var(--board);color:#fff}
@@ -188,7 +189,8 @@ body.stu #stuCrumb,body.dash #homeBtn{background:rgba(255,255,255,.18)}
 .tophead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.tophead h2{margin:0}
 .pgroup{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:6px}
 .prow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border-top:1px solid var(--line)}.prow:first-child{border-top:0}
-.prow p{margin:2px 0 0}.prow .btnlink,.prow button{flex:none;white-space:nowrap}
+.prow p{margin:2px 0 0}
+.btnlink.plink{background:var(--card);color:var(--ink);border:2px solid var(--line)}.prow .btnlink,.prow button{flex:none;white-space:nowrap}
 #printArea{display:none}
 @media print{
   body>*:not(#printArea){display:none!important}
@@ -300,8 +302,8 @@ body.stu #stuCrumb,body.dash #homeBtn{background:rgba(255,255,255,.18)}
 <section id="v-cards"><div class="panel" id="cardArea"></div><div class="panel" id="vocabArea" hidden></div><p class="small noprint">To print these cards, use the <a href="#print">Print</a> tab.</p></section>
 <section id="v-quiz" hidden><div class="panel" id="quizArea"></div></section>
 <section id="v-tests" hidden>
-  <div class="panel"><div class="tophead"><h2>Multiple choice test</h2><button data-print="mock">Print with answers</button></div><div id="mockArea"></div></div>
-  <div class="panel" id="writtenWrap"><div class="tophead"><h2>Written test</h2><button data-print="written">Print written test</button></div>
+  <div class="panel"><div class="tophead"><h2>Multiple choice test</h2><button data-print="mock">Print</button></div><div id="mockArea"></div></div>
+  <div class="panel" id="writtenWrap"><div class="tophead"><h2>Written test</h2><button data-print="written">Print</button></div>
     <p>The same paper each time, at the length of the real written part. Write your answer on paper, then open the mark scheme and give yourself a mark for each point you made.</p><div id="writtenList"></div></div>
 </section>
 <section id="v-guide" hidden><div class="panel guide" id="guideArea"></div></section>
@@ -924,7 +926,7 @@ function drawGuide() {
 /* ---------- print-ready files in Google Drive */
 function drawDownloads() {
   const files = D.entry.pdfs || [], pages = INDEX.hosting === 'pages', f = k => files.find(x => x.key === k);
-  const pdf = x => !x ? '' : pages ? `<a class="btnlink" href="${esc(x.path)}" target="_blank" rel="noopener">Open PDF</a>` : x.url ? `<a class="btnlink" href="${esc(x.url)}" rel="noopener">Open PDF</a>` : '<span class="small">Not uploaded yet</span>';
+  const pdf = x => !x ? '' : pages ? `<a class="btnlink plink" href="${esc(x.path)}" target="_blank" rel="noopener">Print</a>` : x.url ? `<a class="btnlink plink" href="${esc(x.url)}" rel="noopener">Print</a>` : '<span class="small">Not uploaded yet</span>';
   const row = (name, about, action) => `<div class="prow"><div><b>${esc(name)}</b><p class="small">${esc(about)}</p></div>${action}</div>`;
   const grp = (title, rows) => `<h3>${title}</h3><div class="pgroup">${rows.join('')}</div>`;
   const fc = f('flashcards'), qc = f('quick'), gd = f('guide');
@@ -934,7 +936,7 @@ function drawDownloads() {
     grp('Tests', [row('Multiple choice test', 'A fresh test each time, with the answers on the last page.', '<button data-print="mock">Print</button>'),
       row('Written test', 'The same paper each time, with answer lines and the mark scheme on the last pages.', '<button data-print="written">Print</button>')]) +
     (gd ? grp('Guide', [row(gd.label, gd.about, pdf(gd))]) : '');
-  $('#dlMsg').textContent = pages ? 'PDFs open in a new tab. Use the print button there, or download them first.' : 'The PDFs are in Google Drive. Open them while signed in to a Google account the folder is shared with.';
+  $('#dlMsg').textContent = pages ? 'Cards to cut out, Quick question cards and the Revision guide open as a PDF in a new tab. Use the print button there.' : 'The PDFs are in Google Drive. Open them while signed in to a Google account the folder is shared with.';
 }
 
 /* ---------- progress, topics and plan */
