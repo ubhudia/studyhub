@@ -179,6 +179,16 @@ body.stu #stuCrumb,body.dash #homeBtn{background:rgba(255,255,255,.18)}
 .dtests{margin:6px 0 10px;padding-left:18px}
 .slist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
 .tlink{color:var(--dc);text-underline-offset:3px}
+#v-today .step{background:var(--card);border:1px solid var(--line)}
+#v-today .step .num{background:var(--line);color:var(--ink)}
+#v-today .step.next{background:#fffbea;border-color:var(--acc)}
+#v-today .step.next .num{background:var(--acc);color:#1b1b1b}
+#v-today .step h3{color:var(--ink)} #v-today .step p{color:var(--mute)}
+@media(max-width:700px){nav .wrap{flex-wrap:wrap;mask-image:none;-webkit-mask-image:none;padding-right:max(5vw,16px);row-gap:6px}}
+.tophead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.tophead h2{margin:0}
+.pgroup{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:6px}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border-top:1px solid var(--line)}.prow:first-child{border-top:0}
+.prow p{margin:2px 0 0}.prow .btnlink,.prow button{flex:none;white-space:nowrap}
 #printArea{display:none}
 @media print{
   body>*:not(#printArea){display:none!important}
@@ -206,6 +216,7 @@ body.stu #stuCrumb,body.dash #homeBtn{background:rgba(255,255,255,.18)}
 .yterms li.live .yt{color:var(--dc)}
 .ygo{font:700 13px Lexend,sans-serif;background:var(--dc);color:#fff;border-radius:8px;padding:6px 10px;text-decoration:none}
 .yq{margin:0 0 10px}.yq textarea{width:100%;box-sizing:border-box;margin-top:4px;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line)}
+.mtbl{width:100%;border-collapse:collapse}.mtbl th,.mtbl td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:middle}.mtbl input{width:4.2em;padding:6px}.mrow{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}
 .ysoon{font-size:12px;color:var(--mute)}
 .subj{display:flex;align-items:center;gap:10px;padding:12px 14px;border:2px solid var(--line);border-left:6px solid var(--dc);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s}
 .subj:hover,.subj:focus-visible{border-color:var(--dc);box-shadow:0 4px 14px rgba(0,0,0,.12);transform:translateY(-1px);outline:none}
@@ -253,10 +264,11 @@ body.stu #stuCrumb,body.dash #homeBtn{background:rgba(255,255,255,.18)}
 
 <section class="band" id="stuPage"><div class="wrap">
   <div class="row" style="align-items:center"><h1 style="margin:.3em 0 0" id="stuTitle"></h1><span style="flex:1"></span><button type="button" id="stuSwitch"></button></div>
-  <div class="stabs" role="tablist"><a href="#student" data-sv="student">Subjects</a><a href="#year" data-sv="year">Year plan</a><a href="#uploads" data-sv="uploads">Uploads</a></div>
+  <div class="stabs" role="tablist"><a href="#student" data-sv="student">Subjects</a><a href="#year" data-sv="year">Year plan</a><a href="#marks" data-sv="marks">Marks</a><a href="#uploads" data-sv="uploads">School info</a></div>
   <div id="sv-student"><div class="dgrid" id="stuArea" style="grid-template-columns:minmax(0,1fr);margin-top:0"></div></div>
-  <div id="sv-year" hidden><p class="small">What each subject covers this year, term by term, with set texts, class booklets and wider reading. Terms with an Open button have flashcards and quizzes on the hub.</p><div id="yearQs"></div><div class="ygrid" id="yearArea"></div></div>
-  <div id="sv-uploads" hidden><div class="panel" style="margin-top:0"><h2>What has been uploaded</h2><p>One row per subject. Change a box when you send a new document, so the next build uses it. <b>Have</b>: already used. <b>Need</b>: please find and send. <b>None</b>: the school does not give this for that subject.</p><div id="checkArea"></div></div></div>
+  <div id="sv-year" hidden><p class="small">What each subject covers this year, term by term, with set texts, class booklets and wider reading. Terms with an Open button have flashcards and quizzes on the hub.</p><div class="ygrid" id="yearArea"></div></div>
+  <div id="sv-marks" hidden><div class="panel" style="margin-top:0"><h2>Test marks</h2><p class="small">Add each mark when the test comes back. It shows on Home and syncs to every device.</p><div id="marksArea"></div></div></div>
+  <div id="sv-uploads" hidden><div id="yearQs"></div><div class="panel"><h2>What has been uploaded</h2><p>One row per subject. Change a box when you send a new document, so the next build uses it. <b>Have</b>: already used. <b>Need</b>: please find and send. <b>None</b>: the school does not give this for that subject.</p><div id="checkArea"></div></div></div>
 </div></section>
 
 <header class="band"><div class="wrap">
@@ -264,6 +276,15 @@ body.stu #stuCrumb,body.dash #homeBtn{background:rgba(255,255,255,.18)}
   <p id="sub"><span id="subMain"></span> <span id="subMore"></span> <button id="subMoreBtn" type="button">About this test</button></p>
   <div class="chips" id="chips" aria-label="Your cards"></div>
   <div class="today" id="todayRow"><button class="main big" id="startToday">Start today</button><p class="msg" id="todayMsg"></p></div>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#today">Today</a><a href="#cards">Flashcards</a><a href="#quiz">Quiz</a><a href="#tests">Tests</a><a href="#guide">Guide</a><a href="#print">Print</a><a href="#progress">Progress</a>
+</div></nav>
+
+<main class="band" id="work"><div class="wrap">
+<section id="v-today" hidden>
+  <div class="panel"><h2>Today</h2><span id="planTest" hidden></span>
   <div class="steps">
     <div class="step" id="st1"><span class="num">1</span><div><h3>Review</h3><p id="reviewInfo"></p></div><button class="main" id="startReview">Review due cards</button></div>
     <div class="step" id="st2"><span class="num">2</span><div><h3>Learn new cards</h3><p id="addInfo"></p></div><button id="addNew">Add new cards</button></div>
@@ -273,42 +294,32 @@ body.stu #stuCrumb,body.dash #homeBtn{background:rgba(255,255,255,.18)}
     <p class="rule">Right answer: the card moves up one box and comes back later. Wrong answer: it goes back to Box 1 and comes back tomorrow. Box 5 means learnt. Topics you have not been taught yet wait in <b>Not studied yet</b>.</p>
     <div class="boxes" id="boxes"></div>
   </details>
-</div></header>
-
-<nav><div class="wrap">
-  <a href="#plan">Plan</a><a href="#cards">Flashcards</a><a href="#quiz">Quiz</a><a href="#mock">Mock test</a><a href="#written">Written test</a><a href="#guide">Revision guide</a><a href="#print">Print</a><a href="#progress">Progress</a>
-</div></nav>
-
-<main class="band" id="work"><div class="wrap">
-<section id="v-plan" hidden><div class="panel"><h2>Plan</h2><p class="small" id="planTest"></p><div id="planBox"></div></div></section>
-<section id="v-cards"><div class="row noprint" style="justify-content:flex-end;margin:0 0 -6px"><button data-print="cards">Print flashcards</button></div><div class="panel" id="cardArea"></div><div class="panel" id="vocabArea" hidden></div></section>
+  </div>
+  <div class="panel"><h2>Plan to the test</h2><div id="planBox"></div></div>
+</section>
+<section id="v-cards"><div class="panel" id="cardArea"></div><div class="panel" id="vocabArea" hidden></div><p class="small noprint">To print these cards, use the <a href="#print">Print</a> tab.</p></section>
 <section id="v-quiz" hidden><div class="panel" id="quizArea"></div></section>
-<section id="v-mock" hidden><div class="row noprint" style="justify-content:flex-end;margin:0 0 -6px"><button data-print="mock">Print a mock test</button></div><div class="panel" id="mockArea"></div></section>
-<section id="v-written" hidden>
-  <div class="panel"><h2>Written test</h2><p>Write your answer on paper first. Then show the mark scheme and give yourself a mark for each point you made. Or print a full sample written test with answer lines and the mark scheme at the back.</p><div class="row noprint"><button class="main" data-print="written">Print a sample written test</button></div><div id="writtenList"></div></div>
+<section id="v-tests" hidden>
+  <div class="panel"><div class="tophead"><h2>Multiple choice test</h2><button data-print="mock">Print with answers</button></div><div id="mockArea"></div></div>
+  <div class="panel" id="writtenWrap"><div class="tophead"><h2>Written test</h2><button data-print="written">Print written test</button></div>
+    <p>The same paper each time, at the length of the real written part. Write your answer on paper, then open the mark scheme and give yourself a mark for each point you made.</p><div id="writtenList"></div></div>
 </section>
 <section id="v-guide" hidden><div class="panel guide" id="guideArea"></div></section>
 <section id="v-print" hidden>
-  <div class="panel"><h2>Print-ready files</h2>
-  <p>Open a PDF, then print it. For both card files:</p>
-  <ol><li>Print the <b>whole file</b> double-sided.</li><li>Choose <b>flip on the long edge</b> (sometimes called long-edge binding).</li><li>Set the size to <b>100%</b> or actual size, not fit to page.</li><li>Check that A1 is behind Q1, then cut along the dashed lines.</li></ol>
-  <p class="small">New printer? Print one card sheet first (pages 3 and 4 of the long flashcards) and hold it up to the light before printing the rest.</p>
-  <h3>Print from the hub</h3><p class="small">These are made fresh each time, from the topics ticked as studied.</p>
-  <div class="row"><button data-print="written">Sample written test (with mark scheme)</button><button data-print="mock">Mock test (with answers)</button><button data-print="cards">Flashcards (study sheet)</button></div>
-  <h3>PDF files</h3>
-  <div class="dl" id="dlList"></div>
+  <div class="panel"><h2>Print</h2><p class="small">Everything you can print for this subject, grouped like the tabs.</p>
+  <div id="printList"></div>
+  <details class="how"><summary>How to print cards double-sided</summary>
+    <ol><li>Print the <b>whole file</b> double-sided.</li><li>Choose <b>flip on the long edge</b> (sometimes called long-edge binding).</li><li>Set the size to <b>100%</b> or actual size, not fit to page.</li><li>Check that A1 is behind Q1, then cut along the dashed lines.</li></ol>
+    <p class="small">New printer? Print one card sheet first and hold it up to the light before printing the rest.</p></details>
   <p class="msg small" id="dlMsg"></p></div>
 </section>
 <section id="v-progress" hidden>
-  <div class="panel"><h2>Topics I have studied</h2><p>Untick a topic you have not been taught yet. Its cards move to the <b>Not studied yet</b> box and it is left out of quizzes and the mock. Tick it when you have covered it in class.</p><div class="topics" id="topicList"></div></div>
-  <div class="panel"><h2>Test mark</h2><p class="small">Add the mark when the test comes back. It shows on Home next to this subject and syncs to every device.</p>
-    <div class="row"><label>Test <select id="resDeck"></select></label></div>
-    <div class="row"><label>Mark <input id="resMark" type="number" min="0" inputmode="numeric" style="width:6em"></label><label>out of <input id="resOut" type="number" min="1" inputmode="numeric" style="width:6em"></label><button class="main" id="resSave">Save mark</button><button id="resClear">Clear</button><span class="small" id="resMsg" role="status"></span></div></div>
-  <div class="panel"><h2>How you are doing by unit</h2><p class="small">From quiz and mock answers on this device.</p><div id="unitStats"></div></div>
-  <div class="panel"><h2>Settings</h2>
+  <div class="panel"><h2>How you are doing</h2><p class="small">From quiz and test answers. Test marks go on the student page, under <a href="#marks">Marks</a>.</p><div id="unitStats"></div></div>
+  <div class="panel"><h2>Topics taught in class</h2><p>Untick a topic you have not been taught yet. Its cards wait in <b>Not studied yet</b> and it is left out of quizzes and tests. Tick it when you have covered it.</p><div class="topics" id="topicList"></div></div>
+  <div class="panel"><h2>Card timing</h2>
     <div class="row"><label for="sched">How often boxes come back</label>
     <select id="sched"><option value="short">Short: test within 2 weeks (Box 1 daily, Boxes 2 to 5 every 2nd day)</option><option value="long">Long: GCSE run-up (Box 1 to 5 every 1, 2, 4, 8, 16 days)</option></select></div>
-    <p class="small">Progress is saved on this device and, when sync is on, on every synced device. Sync settings are on the Home page.</p>
+    <p class="small">Progress saves on this device and, with sync on, on every synced device. Sync settings are on Home.</p>
   </div>
   <div class="panel">
     <h2>Start again</h2>
@@ -523,7 +534,7 @@ function comingSoon(e) {
   $('#subMain').textContent = 'This subject is not built yet. ' + (e.note || ''); $('#subMore').textContent = '';
     const msg = `<h2>Coming soon</h2><p>${esc(e.subject)} for ${esc(e.student)} has not been made yet. ${esc(e.note || '')}</p>`;
   ['#cardArea', '#quizArea', '#mockArea', '#guideArea'].forEach(s => $(s).innerHTML = msg); $('#vocabArea').hidden = true; drawChecklist();
-  ['#writtenList', '#dlList', '#unitStats', '#planBox', '#dlMsg', '#topicList'].forEach(s => $(s).innerHTML = '');
+  ['#writtenList', '#printList', '#unitStats', '#planBox', '#dlMsg', '#topicList'].forEach(s => $(s).innerHTML = '');
 }
 
 /* ---------- day streak (per student, synced) and the Start today run */
@@ -562,7 +573,7 @@ function drawHeader() {
   const a = D.assessment;
   if (a.date) {
     const exam = new Date(a.date + 'T09:00:00'), left = Math.ceil((exam - new Date()) / 864e5);
-    $('#subMain').textContent = a.name + ': ' + (a.when || exam.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'})) + (left > 1 ? ' (' + left + ' days to go).' : left === 1 ? ' (tomorrow).' : left === 0 ? ' (today).' : ' (done).') + (left < 0 ? (S.result ? ' Mark: ' + S.result.mark + ' out of ' + S.result.out + '.' : ' Add the mark on the Progress tab.') : '');
+    $('#subMain').textContent = a.name + ': ' + (a.when || exam.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'})) + (left > 1 ? ' (' + left + ' days to go).' : left === 1 ? ' (tomorrow).' : left === 0 ? ' (today).' : ' (done).') + (left < 0 ? (S.result ? ' Mark: ' + S.result.mark + ' out of ' + S.result.out + '.' : ' Add the mark on the student page, under Marks.') : '');
   } else $('#subMain').textContent = a.name + (a.when ? ': ' + a.when : '') + '.';
   $('#subMore').textContent = a.weighting || ''; $('#subMoreBtn').hidden = !a.weighting;
   const counts = [0,0,0,0,0,0], dueBy = [0,0,0,0,0,0];
@@ -582,7 +593,7 @@ function drawHeader() {
   if (k < 0) { $('#addInfo').textContent = 'Every card is in your boxes. Keep reviewing.'; $('#addNew').disabled = true; $('#addNew').textContent = 'All added'; }
   else {
     const batch = D.cards.slice(S.intro, D.plan_steps[k]);
-    const units = [...new Set(batch.map(c => c.unit))].map(u => u === 'SUMMARY' ? 'summary cards' : unitName[u]).join(', ');
+    const units = [...new Set(batch.map(c => c.unit))].map(u => u === 'SUMMARY' ? 'must know list' : unitName[u]).join(', ');
     $('#addInfo').innerHTML = `Next: <b>${esc(units)}</b>.` + (S.lastAdd === today() ? ' You already added some today; more is fine.' : ' One batch a day.');
     $('#addNew').disabled = false; $('#addNew').textContent = `Add ${batch.length} cards`;
   }
@@ -641,7 +652,7 @@ function cardHTML(c, back) {
     if (!back) return `<div class="fc" style="--c:${colourOf(q.u)}"><p class="small" style="text-align:center">${esc(unitName[q.u])} · quick card</p><p class="q" style="font-style:normal;font-size:22px">${esc(q.q)}</p>${needsOpts(q) ? `<p style="text-align:center">${shuffle([q.a, ...q.w]).map(esc).join(' &nbsp;·&nbsp; ')}</p>` : ''}</div>`;
     return `<div class="fc" style="--c:${colourOf(q.u)}"><h3>${esc(q.a)}</h3><p style="text-align:center">${esc(q.e)}</p></div>`;
   }
-  const label = c.unit === 'SUMMARY' ? 'Summary' : c.unit + ' ' + unitName[c.unit];
+  const label = c.unit === 'SUMMARY' ? 'Must know' : c.unit + ' ' + unitName[c.unit];
   if (!back) return `<div class="fc" style="--c:${colourOf(c.unit)}"><p class="small" style="text-align:center">${esc(label)}</p><h3>${esc(c.title)}</h3><p class="q">${esc(c.question)}</p></div>`;
   let h = `<div class="fc" style="--c:${colourOf(c.unit)};justify-content:flex-start"><h3 style="text-align:left">${esc(c.title)}</h3><ul>${c.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>`;
   if (c.example) h += `<div class="ex"><b>${esc(c.example.heading)}</b><br>${c.example.lines.map(esc).join('<br>')}</div>`;
@@ -706,13 +717,13 @@ document.addEventListener('keydown', e => {
 
 /* ---------- unit pickers */
 function picker(el, withSummary) {
-  const us = D.units.slice(); if (withSummary && D.cards.some(c => c.unit === 'SUMMARY')) us.push({code:'SUMMARY', name:'Summary cards'});
+  const us = D.units.slice(); if (withSummary && D.cards.some(c => c.unit === 'SUMMARY')) us.push({code:'SUMMARY', name:'Must know'});
   el.innerHTML = us.map(u => { const off = u.code !== 'SUMMARY' && isNS(u.code);
     return `<label class="${off ? 'off' : ''}"><input type="checkbox" value="${esc(u.code)}" ${off ? 'disabled' : ''}><span class="tag" style="background:${colourOf(u.code)}">${u.code === 'SUMMARY' ? 'All' : esc(u.code)}</span>${esc(u.name)}${off ? '<span class="nsTag">not studied</span>' : ''}</label>`; }).join('');
 }
 const chosen = el => [...el.querySelectorAll('input:checked')].map(i => i.value);
 
-/* ---------- quiz engine (topic quiz and mock) */
+/* ---------- quiz engine (topic quiz and multiple choice test; internally mode 'mock') */
 let Q = [], qn = 0, score = 0, answered = false, mode = 'quiz', timerId = null, results = [], skipped = [], endAt = 0, lastSet = null;
 /* question bank: the deck's questions plus key term questions, each key term placed in the unit whose card mentions it */
 let POOL = null, POOLFOR = null;
@@ -746,7 +757,7 @@ function quizIntro() {
   $('#quizArea').innerHTML = `<h2>Topic quiz</h2><p>Pick one or more units. You get 10 questions, with the answer and a reason after each one. If a question is on something you have not been taught yet, press <b>Not studied this yet</b> and it will not count.</p><div class="unitgrid" id="quizUnits"></div><div class="row"><button class="main" id="startQuiz">Start topic quiz</button>${(D.vocab || []).length ? `<button id="termQuiz">${VL()} quiz</button>` : ''}</div><p class="small" id="quizMsg"></p>`;
   if ($('#termQuiz')) $('#termQuiz').onclick = startVocabQuiz;
   const miss = pool().filter(q => (S.miss || {})[q.q]);
-  if (miss.length) { const b = document.createElement('div'); b.className = 'panel'; b.style.margin = '0 0 14px'; b.innerHTML = `<h3 style="margin-top:0">My mistakes: ${miss.length}</h3><p class="small">Questions you got wrong in a quiz or mock. Get one right here and it leaves the list.</p><button class="main" id="missQuiz">Retry my mistakes</button>`; $('#quizArea').prepend(b);
+  if (miss.length) { const b = document.createElement('div'); b.className = 'panel'; b.style.margin = '0 0 14px'; b.innerHTML = `<h3 style="margin-top:0">My mistakes: ${miss.length}</h3><p class="small">Questions you got wrong in a quiz or test. Get one right here and it leaves the list.</p><button class="main" id="missQuiz">Retry my mistakes</button>`; $('#quizArea').prepend(b);
     $('#missQuiz').onclick = () => { lastSet = () => shuffle(pool().filter(q => (S.miss || {})[q.q])).slice(0, 15); startQuiz(lastSet(), 'quiz'); }; }
   picker($('#quizUnits'), false);
   $('#startQuiz').onclick = () => { const u = chosen($('#quizUnits')); if (!u.length) { $('#quizMsg').textContent = 'Tick at least one unit first.'; return; } lastSet = () => shuffle(weightedPick(pool().filter(q => u.includes(q.u)), 10)); startQuiz(lastSet(), 'quiz'); };
@@ -756,19 +767,20 @@ function mockIntro() {
   clearInterval(timerId); endAt = 0;
   const left = studiedUnits().map(u => u.code), out = D.units.filter(u => isNS(u.code)).map(u => u.code);
   const def = (D.mock && D.mock.minutes) || 35;
-  $('#mockArea').innerHTML = `<h2>Mock test</h2><p>${mockN()} multiple choice questions picked from the topics you have studied, weighted like the real paper. ${esc(D.assessment.weighting)} No answers are shown until the end. ${esc((D.mock && D.mock.note) || (D.exam_tips || {}).timing || '')}</p>
+  writtenShow(true); $('#mockArea').innerHTML = `<p>${mockN()} questions from the topics you have studied, weighted like the real paper, with questions you got wrong coming up more often. ${esc(D.assessment.weighting)} No answers are shown until the end. ${esc((D.mock && D.mock.note) || (D.exam_tips || {}).timing || '')}</p>
     ${out.length ? `<p class="small">Left out because they are marked not studied: ${out.map(esc).join(', ')}. Change this in Progress.</p>` : ''}
     <div class="row"><label><input type="checkbox" id="useTimer" checked> Use a timer</label><select id="mins" aria-label="Minutes">${[25, 30, 35, 45, 60].map(m => `<option value="${m}"${m === def ? ' selected' : ''}>${m} minutes</option>`).join('')}</select></div>
-    <div class="row"><button class="main" id="startMock" ${left.length ? '' : 'disabled'}>Start mock</button></div>`;
+    <div class="row"><button class="main" id="startMock" ${left.length ? '' : 'disabled'}>Start test</button></div>`;
   $('#startMock').onclick = () => { lastSet = buildMock; startMockRun(); };
 }
 function startMockRun() {
   const useTimer = $('#useTimer') ? $('#useTimer').checked : true, mins = $('#mins') ? +$('#mins').value : (D.mock && D.mock.minutes) || 35;
-  startQuiz(buildMock(), 'mock');
+  writtenShow(false); startQuiz(buildMock(), 'mock');
   if (useTimer) { endAt = Date.now() + mins * 60000; timerId = setInterval(() => { tick(); if (Date.now() >= endAt) finish(); }, 1000); tick(); }
 }
 function startQuiz(qs, m) { clearInterval(timerId); endAt = 0; Q = qs.map(q => Object.assign({}, q, {opts: shuffle([q.a, ...q.w])})); qn = 0; score = 0; mode = m; results = []; skipped = []; answered = false; renderQ(); }
 const area = () => mode === 'mock' ? $('#mockArea') : $('#quizArea');
+const writtenShow = on => { const w = $('#writtenWrap'); if (w) w.hidden = !on; };
 function renderQ() {
   const el = area();
   if (qn >= Q.length) return finish();
@@ -897,12 +909,12 @@ function drawGuide() {
   const when = a.date ? esc(new Date(a.date + 'T09:00').toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'})) + ', ' : '';
   let h = `<h2>Revision guide</h2><p>${esc(a.name)}${when ? ': ' + when : '. '}${esc(a.sections)}${a.equipment && a.equipment !== 'None' ? ' Bring: ' + esc(a.equipment) + '.' : ''}</p>${(D.how_to_use || []).length ? '<ul>' + D.how_to_use.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : ''}
     <p>Read a unit, then cover it and test yourself. For a paper copy, use the <a href="#print">Print</a> tab.</p>
-    <div class="toc">${D.units.map(u => `<a href="#guide" data-jump="g-${esc(u.code)}" style="background:${colourOf(u.code)}">${esc(u.name)}</a>`).join('')}${D.cards.some(c => c.unit === 'SUMMARY') ? '<a href="#guide" data-jump="g-eq" style="background:var(--S)">Summary</a>' : ''}<a href="#guide" data-jump="g-tips" style="background:var(--S)">Exam tips</a>${(D.vocab || []).length ? '<a href="#guide" data-jump="g-vocab" style="background:var(--S)">' + VL() + '</a>' : ''}</div>`;
+    <div class="toc">${D.units.map(u => `<a href="#guide" data-jump="g-${esc(u.code)}" style="background:${colourOf(u.code)}">${esc(u.name)}</a>`).join('')}${D.cards.some(c => c.unit === 'SUMMARY') ? '<a href="#guide" data-jump="g-eq" style="background:var(--S)">Must know</a>' : ''}<a href="#guide" data-jump="g-tips" style="background:var(--S)">Exam tips</a>${(D.vocab || []).length ? '<a href="#guide" data-jump="g-vocab" style="background:var(--S)">' + VL() + '</a>' : ''}</div>`;
   groups.forEach(g => {
     h += `<h2 style="margin-top:28px">${esc(glabel[g] || g)}</h2>`;
     D.units.filter(u => u.group === g).forEach(u => { h += `<h3 id="g-${esc(u.code)}" style="color:${colourOf(u.code)};margin-top:22px">${esc(u.code + ' ' + u.name)}${isNS(u.code) ? ' <span class="small">(not studied yet)</span>' : ''}</h3>` + D.cards.filter(c => c.unit === u.code).map(gcard).join(''); });
   });
-  if (D.cards.some(c => c.unit === 'SUMMARY')) h += `<h2 id="g-eq" style="margin-top:28px">Summary cards</h2>` + D.cards.filter(c => c.unit === 'SUMMARY').map(gcard).join('');
+  if (D.cards.some(c => c.unit === 'SUMMARY')) h += `<h2 id="g-eq" style="margin-top:28px">Must know</h2>` + D.cards.filter(c => c.unit === 'SUMMARY').map(gcard).join('');
   if (t) h += `<h2 id="g-tips" style="margin-top:28px">Exam technique</h2><p>${esc(t.timing)}</p><h4>${D.level === 'gcse' ? 'Command words and calculations' : 'Section A: multiple choice'}</h4><ul>${t.section_a.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h4>${D.level === 'gcse' ? 'Longer answers' : 'Section B: written answers'}</h4><ul>${t.section_b.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${t.grade9 ? `<div class="g9"><b>${D.level === 'gcse' ? 'How to reach grade 9' : 'Challenge habits'}</b><ul>${t.grade9.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}${t.week ? `<h4>Each week</h4><ol>${t.week.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}`;
   if ((D.vocab || []).length) h += `<h2 id="g-vocab" style="margin-top:28px">${VL()}</h2><table class="tbl"><thead><tr><th>Word</th><th>Meaning</th><th>Synonyms</th><th>Antonyms</th></tr></thead><tbody>${D.vocab.map(v => `<tr><td><b>${esc(v.word)}</b></td><td>${esc(v.meaning)}</td><td>${esc(v.synonyms.join(', '))}</td><td>${esc(v.antonyms.join(', '))}</td></tr>`).join('')}</tbody></table>`;
   $('#guideArea').innerHTML = h;
@@ -911,14 +923,18 @@ function drawGuide() {
 
 /* ---------- print-ready files in Google Drive */
 function drawDownloads() {
-  const files = D.entry.pdfs || [];
-  if (INDEX.hosting === 'pages') {
-    $('#dlList').innerHTML = files.map(f => `<div class="panel"><h3>${esc(f.label)}</h3><p class="small">${esc(f.about)}</p><a class="btnlink" href="${esc(f.path)}" target="_blank" rel="noopener">Open PDF to print</a></div>`).join('');
-    $('#dlMsg').textContent = 'Each PDF opens in a new tab. Use the print button there, or download it first.';
-    return;
-  }
-  $('#dlList').innerHTML = files.map(f => `<div class="panel"><h3>${esc(f.label)}</h3><p class="small">${esc(f.about)}</p>${f.url ? `<a class="btnlink" href="${esc(f.url)}" rel="noopener">Open PDF to print</a><p class="small" style="margin-top:8px">Link not opening? Copy it into your browser:<br><code>${esc(f.url)}</code></p>` : '<p class="small">Not uploaded yet.</p>'}</div>`).join('');
-  $('#dlMsg').textContent = 'The PDFs are in Google Drive. Open them while signed in to a Google account the folder is shared with, then use the printer icon at the top right of the preview, or download and print.';
+  const files = D.entry.pdfs || [], pages = INDEX.hosting === 'pages', f = k => files.find(x => x.key === k);
+  const pdf = x => !x ? '' : pages ? `<a class="btnlink" href="${esc(x.path)}" target="_blank" rel="noopener">Open PDF</a>` : x.url ? `<a class="btnlink" href="${esc(x.url)}" rel="noopener">Open PDF</a>` : '<span class="small">Not uploaded yet</span>';
+  const row = (name, about, action) => `<div class="prow"><div><b>${esc(name)}</b><p class="small">${esc(about)}</p></div>${action}</div>`;
+  const grp = (title, rows) => `<h3>${title}</h3><div class="pgroup">${rows.join('')}</div>`;
+  const fc = f('flashcards'), qc = f('quick'), gd = f('guide');
+  $('#printList').innerHTML =
+    grp('Flashcards', [row('Study sheet', 'Every card with its key points and watch out, for the topics ticked as studied. Made now.', '<button data-print="cards">Print</button>'),
+      fc ? row(fc.label, fc.about, pdf(fc)) : '', qc ? row(qc.label, qc.about, pdf(qc)) : '']) +
+    grp('Tests', [row('Multiple choice test', 'A fresh test each time, with the answers on the last page.', '<button data-print="mock">Print</button>'),
+      row('Written test', 'The same paper each time, with answer lines and the mark scheme on the last pages.', '<button data-print="written">Print</button>')]) +
+    (gd ? grp('Guide', [row(gd.label, gd.about, pdf(gd))]) : '');
+  $('#dlMsg').textContent = pages ? 'PDFs open in a new tab. Use the print button there, or download them first.' : 'The PDFs are in Google Drive. Open them while signed in to a Google account the folder is shared with.';
 }
 
 /* ---------- progress, topics and plan */
@@ -960,21 +976,6 @@ $('#resetYes').onclick = () => {
 function renderAll(keepView) { clearInterval(timerId); drawHeader(); cardIntro(); quizIntro(); mockIntro(); drawWritten(); vocabIntro(); drawGuide(); drawDownloads(); drawTopics(); drawStats(); drawPlan(); drawChecklist(); }
 
 /* ---------- dashboard (landing page, both students) */
-function drawResult(keep) {
-  const t = today(), ds = INDEX.decks.filter(d => d.student === D.student && d.subject === D.subject && d.file && ((d.date && d.date <= t) || d.deck_id === D.deck_id));
-  const get = id => id === D.deck_id ? S : (store.get('leitner-' + id) || {boxes: {}, seen: {}, stats: {}});
-  const put = (id, v) => { if (id === D.deck_id) { S = v; save(); } else { v.ts = Date.now(); store.set('leitner-' + id, v); ghQueue(); } };
-  if (!keep) { const open = ds.filter(d => d.date && d.date <= t && !get(d.deck_id).result).sort((a, b) => b.date.localeCompare(a.date))[0];
-    $('#resDeck').innerHTML = ds.map(d => `<option value="${esc(d.deck_id)}">${esc(d.term)}${d.date ? ' (' + fmtDate(d.date) + ')' : ''}</option>`).join('');
-    $('#resDeck').value = (open || ds.find(d => d.deck_id === D.deck_id) || ds[0]).deck_id; }
-  const id = $('#resDeck').value, r = get(id).result;
-  $('#resMark').value = r ? r.mark : ''; $('#resOut').value = r ? r.out : ''; $('#resMsg').textContent = r ? 'Saved: ' + r.mark + ' out of ' + r.out + ' (' + Math.round(100 * r.mark / r.out) + '%).' : '';
-  $('#resDeck').onchange = () => drawResult(true);
-  $('#resSave').onclick = () => { const m = +$('#resMark').value, o = +$('#resOut').value;
-    if (!$('#resMark').value || !o || m < 0 || m > o) { $('#resMsg').textContent = 'Enter a mark between 0 and the total.'; return; }
-    const v = get(id); v.result = {mark: m, out: o, date: t}; put(id, v); drawResult(true); drawHeader(); };
-  $('#resClear').onclick = () => { const v = get(id); delete v.result; put(id, v); drawResult(true); drawHeader(); };
-}
 /* ---------- print */
 function printDoc(kind) {
   const who = $('#studentSel').value, head = (t, extra) => `<div class="ph"><h1>${esc(D.subject)}: ${t}</h1><p>${esc(who)} · ${esc(D.year)} ${esc(D.term)} · ${esc(D.assessment.name)}</p>${extra || ''}<p>Name: ______________________ &nbsp; Date: ____________</p></div>`;
@@ -987,7 +988,7 @@ function printDoc(kind) {
       `<div class="pb"></div><h2>Mark scheme</h2>` + ws.map((w, i) => `<div class="pq"><p><b>${i + 1}.</b> ${esc(w.q)} [${w.marks}]</p><ul>${w.model.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>`).join('');
   } else if (kind === 'mock') {
     const qs = buildMock().map(q => Object.assign({}, q, {opts: shuffle([q.a, ...q.w])}));
-    h = head('Mock test', `<p><b>Time:</b> ${(D.mock && D.mock.minutes) || 30} minutes &nbsp; <b>Total:</b> ${qs.length} marks. Circle one answer for each question.</p>`) +
+    h = head('Multiple choice test', `<p><b>Time:</b> ${(D.mock && D.mock.minutes) || 30} minutes &nbsp; <b>Total:</b> ${qs.length} marks. Circle one answer for each question.</p>`) +
       qs.map((q, i) => `<div class="pq"><p><b>${i + 1}.</b> ${esc(q.q)}</p><ol type="A">${q.opts.map(o => `<li>${esc(o)}</li>`).join('')}</ol></div>`).join('') +
       `<div class="pb"></div><h2>Answers</h2><ol>${qs.map(q => `<li>${String.fromCharCode(65 + q.opts.indexOf(q.a))}: ${esc(q.a)}${q.e ? ` <span class="pm">${esc(q.e)}</span>` : ''}</li>`).join('')}</ol>`;
   } else {
@@ -1033,7 +1034,7 @@ function studentPanel(st) {
   return `<div class="dcol" style="--dc:${COLS[st] || 'var(--board)'}"><h2><a href="#student" class="stlink" data-st="${esc(st)}">${esc(st)}</a></h2>
     <div class="dtot"><div><b>${streakCount(st)}</b><span>day streak</span></div><div><b>${T('due')}</b><span>cards due today</span></div><div><b>${T('learnt')} / ${T('total')}</b><span>cards learnt (Box 5)</span></div><div><b>${T('right')} / ${T('answered')}</b><span>quiz answers right (${pc})</span></div></div>
     <h3 style="margin:.6em 0 .2em">Next tests</h3>${tests.length ? `<ul class="dtests">${tests.map(x => `<li><a href="#cards" class="go tlink" data-st="${esc(st)}" data-s="${esc(x.s)}" data-t="${esc(x.term)}"><b>${esc(x.s)}</b></a>: ${x.next.when ? esc(x.next.when) : fmtDate(x.next.date)} (${days(x.next.date)})</li>`).join('')}</ul>` : '<p class="small">No test dates set.</p>'}
-    <h3 style="margin:.8em 0 .1em">Subjects</h3><p class="small" style="margin:0 0 8px">Tap a subject to open its cards, quiz and mock test.</p>
+    <h3 style="margin:.8em 0 .1em">Subjects</h3><p class="small" style="margin:0 0 8px">Tap a subject to open it.</p>
     <div class="slist">${subs.map(x => { const pcx = x.total ? Math.round(100 * x.learnt / x.total) : 0;
       const meta = [x.next ? 'Test ' + fmtDate(x.next.date) : '', x.res ? 'Mark ' + x.res.mark + '/' + x.res.out + ' (' + Math.round(100 * x.res.mark / x.res.out) + '%)' : x.last ? 'Test done: add the mark' : '', x.learnt + ' of ' + x.total + ' learnt', x.answered ? 'quiz ' + Math.round(100 * x.right / x.answered) + '%' : ''].filter(Boolean).join(' · ');
       return `<a href="#cards" class="go subj" data-st="${esc(st)}" data-s="${esc(x.s)}" data-t="${esc(x.term)}"><span class="sx"><b>${esc(x.s)}</b><span class="sm">${esc(meta)}</span><span class="sbar"><i style="width:${pcx}%"></i></span></span>${x.due ? `<span class="due">${x.due} due</span>` : ''}<span class="open" aria-hidden="true">Open ›</span></a>`; }).join('')}</div></div>`;
@@ -1079,6 +1080,20 @@ function drawYear(st) {
   }).join('');
   bindPanels($('#yearArea'));
 }
+function drawMarks(st) {
+  const t = today(), all = INDEX.decks.filter(d => d.student === st && d.file && d.date), ds = all.filter(d => d.date <= t).sort((a, b) => b.date.localeCompare(a.date)).concat(all.filter(d => d.date > t).sort((a, b) => a.date.localeCompare(b.date)));
+  const get = id => (D && id === D.deck_id) ? S : (store.get('leitner-' + id) || null);
+  $('#marksArea').innerHTML = ds.length ? `<table class="mtbl"><thead><tr><th>Subject</th><th>Test</th><th>Mark</th></tr></thead><tbody>${ds.map(d => { const v = get(d.deck_id), r = v && v.result, past = d.date <= t;
+    return `<tr><td><b>${esc(d.subject)}</b><br><span class="small">${esc(d.term)}</span></td><td>${fmtDate(d.date)}${past ? '' : '<br><span class="small">coming up</span>'}</td><td>${past ? `<span class="mrow"><input type="number" min="0" inputmode="numeric" aria-label="Mark for ${esc(d.subject)}" data-mk="${esc(d.deck_id)}" value="${r ? r.mark : ''}"> out of <input type="number" min="1" inputmode="numeric" aria-label="Total for ${esc(d.subject)}" data-mo="${esc(d.deck_id)}" value="${r ? r.out : ''}"> <button data-ms="${esc(d.deck_id)}">Save</button> <span class="small" data-mm="${esc(d.deck_id)}">${r ? Math.round(100 * r.mark / r.out) + '%' : ''}</span></span>` : ''}</td></tr>`; }).join('')}</tbody></table>` : '<p>No test dates yet.</p>';
+  document.querySelectorAll('[data-ms]').forEach(b => b.onclick = () => {
+    const id = b.dataset.ms, m = +$(`[data-mk="${id}"]`).value, o = +$(`[data-mo="${id}"]`).value, msg = $(`[data-mm="${id}"]`);
+    if ($(`[data-mk="${id}"]`).value === '' || !o || m < 0 || m > o) { msg.textContent = 'Enter a mark between 0 and the total.'; return; }
+    let v = get(id); if (!v) v = {boxes: {}, seen: {}, stats: {}};
+    v.result = {mark: m, out: o, date: t};
+    if (D && id === D.deck_id) save(); else { v.ts = Date.now(); store.set('leitner-' + id, v); ghQueue(); }
+    msg.textContent = 'Saved, ' + Math.round(100 * m / o) + '%';
+  });
+}
 function showStudent(view) {
   view = view || STUVIEW; STUVIEW = view;
   const st = $('#studentSel').value, others = [...new Set(INDEX.decks.map(d => d.student))].filter(x => x !== st);
@@ -1086,7 +1101,7 @@ function showStudent(view) {
   $('#stuTitle').textContent = st;
   $('#stuArea').innerHTML = studentPanel(st).replace(/<h2>.*?<\/h2>/, '');
   bindPanels($('#stuArea')); drawChecklist(); drawYear(st);
-  ['student', 'year', 'uploads'].forEach(v => { $('#sv-' + v).hidden = v !== view; });
+  ['student', 'year', 'marks', 'uploads'].forEach(v => { $('#sv-' + v).hidden = v !== view; }); drawMarks(st);
   document.querySelectorAll('.stabs a').forEach(a => a.classList.toggle('on', a.dataset.sv === view));
   $('#stuSwitch').hidden = !others.length; $('#stuSwitch').textContent = others.length ? 'Switch to ' + others[0] : '';
   $('#stuSwitch').onclick = async () => { await setStudent(others[0]); showStudent(); };
@@ -1107,17 +1122,19 @@ async function showDash() {
 $('#homeBtn').onclick = () => { location.hash = 'home'; };
 
 /* ---------- routing */
-const views = ['plan', 'cards', 'quiz', 'mock', 'written', 'guide', 'print', 'progress'];
+const views = ['today', 'cards', 'quiz', 'tests', 'guide', 'print', 'progress'];
+const VIEWALIAS = {plan: 'today', mock: 'tests', written: 'tests'};
 function route() {
   const h = location.hash.slice(1);
   if (h === '' || h === 'home') { showDash(); return; }
-  const SV = { student: 'student', overview: 'student', year: 'year', uploads: 'uploads', checklist: 'uploads' };
+  const SV = { student: 'student', overview: 'student', year: 'year', marks: 'marks', uploads: 'uploads', checklist: 'uploads', info: 'uploads' };
   if (SV[h]) { if (INDEX) showStudent(SV[h]); return; }
   document.body.classList.remove('dash', 'stu'); crumbs(); if (D && D.entry) document.body.dataset.student = D.entry.student;
-  const v = views.includes(h) ? h : 'cards';
+  const v = views.includes(h) ? h : VIEWALIAS[h] || 'cards';
   views.forEach(x => $('#v-' + x).hidden = x !== v);
-  if (v === 'progress' && D) { drawStats(); drawPlan(); }
-  if (v === 'progress') { $('#resetWho').textContent = $('#studentSel').value; $('#resetAsk').hidden = true; drawResult(); }
+  if (v === 'progress' && D) drawStats();
+  if (v === 'today' && D) drawPlan();
+  if (v === 'progress') { $('#resetWho').textContent = $('#studentSel').value; $('#resetAsk').hidden = true; }
   document.querySelectorAll('nav a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
 }
 addEventListener('hashchange', route);
