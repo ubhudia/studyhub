@@ -1,6 +1,16 @@
 {
  "curriculum": {
   "Bhavin": {
+   "Questions": [
+    {
+     "id": "bhavin-spring-dates",
+     "q": "Spring 1 test dates for any subject, when the school sends them."
+    },
+    {
+     "id": "bhavin-music-keyboard",
+     "q": "Music Spring 1 is Keyboard. Which piece or song is the class learning?"
+    }
+   ],
    "English": {
     "set_texts": [
      "Romeo and Juliet by William Shakespeare (Autumn 2)",
@@ -88,6 +98,20 @@
    }
   },
   "Jaimin": {
+   "Questions": [
+    {
+     "id": "jaimin-poetry-cluster",
+     "q": "English: which poetry anthology cluster is Jaimin studying, for example Power and conflict? List any poems already covered."
+    },
+    {
+     "id": "jaimin-urban-cities",
+     "q": "Geography (Urban issues): which city in a lower income or newly emerging country does the class study, for example Rio de Janeiro or Lagos, and which UK city, for example London or Bristol?"
+    },
+    {
+     "id": "jaimin-spring-dates",
+     "q": "Spring 1 test dates for any subject, when the school sends them."
+    }
+   ],
    "English": {
     "set_texts": [
      "Macbeth by William Shakespeare",
@@ -344,18 +368,6 @@
    },
    {
     "student": "Jaimin",
-    "subject": "Design and Technology",
-    "status": [
-     "need",
-     "have",
-     "have",
-     "need",
-     "need"
-    ],
-    "note": "AQA. Core technical principles from the curriculum map. Deck built. Send the topic list or knowledge organiser."
-   },
-   {
-    "student": "Jaimin",
     "subject": "English",
     "status": [
      "have",
@@ -473,7 +485,7 @@
      "key": "quick",
      "path": "files/Bhavin_Year8_Spanish_Quick_Cards.pdf",
      "url": "https://drive.google.com/file/d/1WR8eI4OmLMG3_I_NM3VA-7Sw9BB7V11x/view",
-     "about": "61 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "72 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -609,7 +621,7 @@
      "key": "quick",
      "path": "files/Bhavin_Year8_Maths_Autumn2_Quick_Cards.pdf",
      "url": null,
-     "about": "58 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "70 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -1375,7 +1387,7 @@
      "key": "quick",
      "path": "files/Jaimin_Year10_Chemistry_Quick_Cards.pdf",
      "url": "https://drive.google.com/file/d/1KAY-guauNoedkIJCnTfQNgiffVV_ZS3_/view",
-     "about": "86 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "98 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -1417,7 +1429,7 @@
      "key": "quick",
      "path": "files/Jaimin_Year10_Physics_Quick_Cards.pdf",
      "url": "https://drive.google.com/file/d/1Xy_-8JpI7OGh4CUJr-LfLdvsi0Q77hvN/view",
-     "about": "81 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "91 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -1792,7 +1804,7 @@
      "key": "quick",
      "path": "files/Jaimin_Year10_Spanish_Quick_Cards.pdf",
      "url": null,
-     "about": "62 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "72 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -1864,7 +1876,7 @@
      "key": "quick",
      "path": "files/Jaimin_Year10_Geography_Quick_Cards.pdf",
      "url": null,
-     "about": "68 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
+     "about": "79 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
     },
     {
      "label": "Revision guide",
@@ -1902,63 +1914,6 @@
    "term": "Summer 2",
    "year": "Year 10",
    "note": "Coming later. Ark curriculum: Revision and end of year assessments."
-  },
-  {
-   "student": "Jaimin",
-   "subject": "Design and Technology",
-   "term": "Autumn 2",
-   "year": "Year 10",
-   "file": "decks/jaimin-y10-dt-aut2.json",
-   "deck_id": "jaimin-y10-dt-aut2",
-   "date": "2026-12-02",
-   "when": "Wed 2 Dec P4",
-   "n_cards": 23,
-   "level": "gcse",
-   "units": [
-    "New and emerging technologies",
-    "Energy generation and storage",
-    "Modern, smart and composite materials",
-    "Systems and electronics",
-    "Mechanical devices",
-    "Materials and their working properties"
-   ],
-   "pdfs": [
-    {
-     "label": "Long flashcards",
-     "key": "flashcards",
-     "path": "files/Jaimin_Year10_Design_and_Technology_Long_Flashcards.pdf",
-     "url": null,
-     "about": "23 topic cards, 4 per A4 sheet: key points, worked examples, watch outs, grade 9 tips. Sheet 1 is instructions and the plan."
-    },
-    {
-     "label": "Quick cards",
-     "key": "quick",
-     "path": "files/Jaimin_Year10_Design_and_Technology_Quick_Cards.pdf",
-     "url": null,
-     "about": "68 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards."
-    },
-    {
-     "label": "Revision guide",
-     "key": "guide",
-     "path": "files/Jaimin_Year10_Design_and_Technology_Revision_Guide.pdf",
-     "url": null,
-     "about": "Every topic in full, summary cards, exam technique, key terms table, written questions with space to answer, mark schemes at the back. Single or double-sided both work."
-    }
-   ]
-  },
-  {
-   "student": "Jaimin",
-   "subject": "Design and Technology",
-   "term": "Spring 1",
-   "year": "Year 10",
-   "note": "Coming later. Ark curriculum: Specialist technical principles."
-  },
-  {
-   "student": "Jaimin",
-   "subject": "Design and Technology",
-   "term": "Summer 1",
-   "year": "Year 10",
-   "note": "Coming later. Ark curriculum: Designing and making principles; NEA."
   },
   {
    "student": "Jaimin",
