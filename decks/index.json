@@ -1,4 +1,762 @@
 {
+ "maths_practice": {
+  "source": "St Paul's Maths GCSE revision index (stpaulsmaths.com/gcse/revision), compiled from Mr Barton Maths and Maths Genie. Checked 2 Dec 2026.",
+  "note": "Questions come from older Edexcel papers (before 2017), so a few use old prices or VAT rates. The maths is the same. Trial and improvement and functional maths are left out because they are not separate topics in the current specification.",
+  "ranges": {
+   "Bhavin": [
+    3,
+    5
+   ],
+   "Jaimin": [
+    4,
+    9
+   ]
+  },
+  "topics": [
+   {
+    "grade": 3,
+    "n": 23,
+    "topic": "Factors, multiples and primes",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/23_factors-multiples-primes2.pdf",
+    "v": "https://www.youtube.com/watch?v=G1PSdi6OfGg",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/23.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 24,
+    "topic": "Powers, roots and BIDMAS",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/24_powers_roots_bidmas2.pdf",
+    "v": "",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/24.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 25,
+    "topic": "Ordering fractions, decimals and percentages",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/25_ordering-fdp2.pdf",
+    "v": "https://www.youtube.com/watch?v=DhcM-oe1ZyQ",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/25.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 26,
+    "topic": "Best buys",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/26_best-buys2.pdf",
+    "v": "https://www.youtube.com/watch?v=m6cdVvCpYkQ",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/26.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 27,
+    "topic": "Operations with fractions",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/27_fractions_adding_subtracting_multiplying-and-dividing2.pdf",
+    "v": "https://www.youtube.com/watch?v=L5UZB4_UaTw",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/27.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 28,
+    "topic": "Ratio",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/28_ratio2.pdf",
+    "v": "https://www.youtube.com/watch?v=jye-CY7EYfE",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/28.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 29,
+    "topic": "Proportion: recipes",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/29_proportion_ingredients2.pdf",
+    "v": "https://www.youtube.com/watch?v=USKmhLeQkEU",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/29.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 30,
+    "topic": "Using a calculator",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/30_using-a-claculator2.pdf",
+    "v": "https://www.youtube.com/watch?v=DNKqOTp7PDI",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/30.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 31,
+    "topic": "Exchange rates",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/31_exchange-rates2.pdf",
+    "v": "https://www.youtube.com/watch?v=H8rR5tXwnns",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/31.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 32,
+    "topic": "Algebraic substitution",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/32_algebra_substitution2.pdf",
+    "v": "https://www.youtube.com/playlist?list=PL0sgfvQGLNJudlrt33SGc_jrTtDZOCA1V",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/32.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 33,
+    "topic": "Angles in parallel lines",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/33_angles_parallel-lines2.pdf",
+    "v": "https://www.youtube.com/watch?v=mM-PU6hmkrg",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/33.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 34,
+    "topic": "Angles in triangles and quadrilaterals",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/34_angles2.pdf",
+    "v": "https://www.youtube.com/watch?v=DztWKyn6X0A",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/34.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 35,
+    "topic": "Angles in polygons",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/35_angles_polygons2.pdf",
+    "v": "https://corbettmaths.com/2012/08/10/angles-in-polygons/",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/35.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 36,
+    "topic": "Area and circumference of circles",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/36_circles-area-and-circumference2.pdf",
+    "v": "https://www.youtube.com/watch?v=UpQn3nZZjTA",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/36.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 37,
+    "topic": "Area of compound shapes",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/37_area-of-compound-shapes2.pdf",
+    "v": "https://www.youtube.com/watch?v=dvPMGjtlrqE",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/37.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 38,
+    "topic": "Rotations",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/38_rotations2.pdf",
+    "v": "https://www.youtube.com/playlist?list=PL0sgfvQGLNJsCLF6oz8IP47KAgq37hks1",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/38.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 39,
+    "topic": "Reflections",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/39_reflections2.pdf",
+    "v": "https://www.youtube.com/playlist?list=PL0sgfvQGLNJsCLF6oz8IP47KAgq37hks1",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/39.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 40,
+    "topic": "Enlargements",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/40_enlargements2.pdf",
+    "v": "https://www.youtube.com/playlist?list=PL0sgfvQGLNJsCLF6oz8IP47KAgq37hks1",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/40.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 41,
+    "topic": "Translations",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/41_translations2.pdf",
+    "v": "https://www.youtube.com/playlist?list=PL0sgfvQGLNJsCLF6oz8IP47KAgq37hks1",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/41.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 43,
+    "topic": "Nets, plans and elevations",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/43_nets-plans-and-elevations2.pdf",
+    "v": "https://www.youtube.com/watch?v=0oIL8OQOdOM",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/43.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 44,
+    "topic": "Symmetry",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/44_symmetry2.pdf",
+    "v": "https://www.youtube.com/watch?v=STCxK4WUG-I",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/44.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 45,
+    "topic": "Two way tables",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/45_two-way-tables2.pdf",
+    "v": "https://www.youtube.com/watch?v=aUwpxoaCV-w",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/45.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 46,
+    "topic": "Pie charts",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/46_pie-charts2.pdf",
+    "v": "https://www.youtube.com/watch?v=1oShnkmA_ww",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/46.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 47,
+    "topic": "Scatter graphs",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/47_scatter-graphs2.pdf",
+    "v": "https://www.youtube.com/watch?v=CMxSY6qEqEw",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/47.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 48,
+    "topic": "Frequency polygons",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/48_frequency-polygon2.pdf",
+    "v": "https://www.youtube.com/watch?v=lN3ULBC8rk4",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/48.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 49,
+    "topic": "Stem and leaf diagrams",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/49_stem-and-leaf2.pdf",
+    "v": "https://www.youtube.com/watch?v=zfDox4SD7sU",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/49.pdf"
+   },
+   {
+    "grade": 3,
+    "n": 50,
+    "topic": "Probability",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/50_probability2.pdf",
+    "v": "https://www.youtube.com/watch?v=qFqapkl6APs",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/50.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 51,
+    "topic": "Percentages",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/51_percentages.pdf",
+    "v": "https://www.youtube.com/watch?v=pSHLWhWPTIw",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/51.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 52,
+    "topic": "Prime factors, HCF and LCM",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/52_hcf-lcm-product-of-primes.pdf",
+    "v": "https://www.youtube.com/watch?v=ajBCv_JtPnU",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/52.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 53,
+    "topic": "Using place value",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/53_place-value.pdf",
+    "v": "https://www.youtube.com/watch?v=MJgLdCBzSMw",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/53.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 54,
+    "topic": "Negative numbers",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/54_negative-numbers.pdf",
+    "v": "https://www.youtube.com/playlist?list=PL0sgfvQGLNJuMUvCgXZzMQzIMzhfztEXY",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/54.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 55,
+    "topic": "Estimation",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/55_estimation.pdf",
+    "v": "https://www.youtube.com/watch?v=-Ok4eHbIYKQ",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/55.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 56,
+    "topic": "Utility bills",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/56_utility-bills.pdf",
+    "v": "https://www.youtube.com/watch?v=vznCwVcI9nM",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/56.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 57,
+    "topic": "Collecting like terms",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/57_algebra_collecting-like-terms.pdf",
+    "v": "https://www.youtube.com/watch?v=PlFrSgHG230",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/57.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 58,
+    "topic": "Expanding and factorising",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/58_algebra_expand-and-factorise.pdf",
+    "v": "https://www.youtube.com/watch?v=nBqeFbwzwuw",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/58.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 59,
+    "topic": "Solving equations",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/59_algebra_solving.pdf",
+    "v": "https://www.youtube.com/watch?v=DiUzSTm330U",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/59.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 60,
+    "topic": "Changing the subject of a formula",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/60_algebra_changing-the-subject.pdf",
+    "v": "https://www.youtube.com/watch?v=RStSzBUNxBI",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/60.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 61,
+    "topic": "Inequalities",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/61_algebra_inequalities.pdf",
+    "v": "https://www.youtube.com/watch?v=UfaOr5jvxSE",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/61.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 63,
+    "topic": "Index notation",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/63_algebra_indices.pdf",
+    "v": "https://www.youtube.com/watch?v=ncMsVv-gml8",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/63.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 64,
+    "topic": "Forming and solving equations",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/64_algebra_forming-and-solving-equations.pdf",
+    "v": "https://www.youtube.com/watch?v=zFogvXiGWDA",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/64.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 65,
+    "topic": "Sequences",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/65_sequences.pdf",
+    "v": "https://www.youtube.com/watch?v=Gg_uLocGeqU",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/65.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 66,
+    "topic": "Drawing straight line graphs",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/66_straight-line.pdf",
+    "v": "https://www.youtube.com/watch?v=z8_8b8oSR6M",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/66.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 67,
+    "topic": "Solving simultaneous equations graphically",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/67_solvng-simultaneous-equations-graphically.pdf",
+    "v": "https://www.youtube.com/watch?v=cqBwozd8nu8",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/67.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 68,
+    "topic": "Drawing quadratic graphs",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/68_drawing-quadratic-graphs.pdf",
+    "v": "https://www.youtube.com/watch?v=GUrX8tuRJMQ",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/68.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 69,
+    "topic": "Distance time graphs",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/69_distance-time-graphs.pdf",
+    "v": "https://www.youtube.com/watch?v=LJctqrA9jhU",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/69.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 70,
+    "topic": "Pythagoras' theorem",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/70_pythagoras.pdf",
+    "v": "https://www.youtube.com/watch?v=7TvF-JnAEU4",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/70.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 71,
+    "topic": "Surface area",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/71_surface-area.pdf",
+    "v": "https://www.youtube.com/watch?v=x91C9zoQRkw",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/71.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 72,
+    "topic": "Volume of a prism",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/72_volume-of-prism.pdf",
+    "v": "https://www.youtube.com/watch?v=WPyNjbI4_G8",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/72.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 73,
+    "topic": "Volume and surface area of a cylinder",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/73_volume-and-surface-area-of-cylinder.pdf",
+    "v": "https://www.youtube.com/watch?v=GN3Y9YnZV4E",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/73.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 74,
+    "topic": "Similar shapes",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/74_similar-shapes.pdf",
+    "v": "https://www.youtube.com/watch?v=G3mYJcuGXjk",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/74.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 75,
+    "topic": "Compound measures",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/75_compound-measures.pdf",
+    "v": "https://www.youtube.com/watch?v=8HjpgJBMMNo",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/75.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 76,
+    "topic": "Loci and constructions",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/76_loci-and-construction.pdf",
+    "v": "https://www.youtube.com/watch?v=2oudsyluB8Y",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/76.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 77,
+    "topic": "Bearings",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/77_bearings.pdf",
+    "v": "https://www.youtube.com/watch?v=-uH8YQu0YDE",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/77.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 78,
+    "topic": "Probability and relative frequency",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/78_probability-and-relative-frequency2.pdf",
+    "v": "https://www.youtube.com/watch?v=qFqapkl6APs",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/78.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 79,
+    "topic": "Averages from frequency tables",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/79_averages-from-frequency-tables.pdf",
+    "v": "https://www.youtube.com/watch?v=wNsbMKw8zGw",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/79.pdf"
+   },
+   {
+    "grade": 4,
+    "n": 80,
+    "topic": "Questionnaires",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/80_questionnaires.pdf",
+    "v": "https://www.youtube.com/watch?v=vKS7UjO_xf4",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/80.pdf"
+   },
+   {
+    "grade": 5,
+    "n": 82,
+    "topic": "Standard form",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/82.pdf",
+    "v": "https://www.youtube.com/watch?v=MXUhMbVmAVo",
+    "a": ""
+   },
+   {
+    "grade": 5,
+    "n": 83,
+    "topic": "Compound interest and depreciation",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/83_compound-interest-and-depreciation.pdf",
+    "v": "https://www.youtube.com/watch?v=dL9E5rjp4CU",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/83.pdf"
+   },
+   {
+    "grade": 5,
+    "n": 84,
+    "topic": "Reverse percentages",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/84_reverse-percentages.pdf",
+    "v": "https://www.youtube.com/watch?v=e4SEKXgU8KM",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/84.pdf"
+   },
+   {
+    "grade": 5,
+    "n": 85,
+    "topic": "Expanding and factorising quadratics",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/85_algebra_quadratics.pdf",
+    "v": "https://www.youtube.com/watch?v=ccMGiq_5JqE",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/85.pdf"
+   },
+   {
+    "grade": 5,
+    "n": 86,
+    "topic": "Solving quadratics by factorising",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/86_solving-quadratics-by-factorising.pdf",
+    "v": "https://www.youtube.com/watch?v=rkJ_qcriSZU",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/86.pdf"
+   },
+   {
+    "grade": 5,
+    "n": 87,
+    "topic": "Simultaneous equations",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/87_simultaneous-equations.pdf",
+    "v": "https://www.youtube.com/watch?v=k-HcCU0P7A4",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/87.pdf"
+   },
+   {
+    "grade": 5,
+    "n": 89,
+    "topic": "Trigonometry",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/89_trigonometry.pdf",
+    "v": "https://www.youtube.com/watch?v=WqBDpujbtIo",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/89.pdf"
+   },
+   {
+    "grade": 5,
+    "n": 92,
+    "topic": "Tree diagrams",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/92_tree-diagrams.pdf",
+    "v": "https://www.youtube.com/watch?v=WJRaJlpCfhI",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/92.pdf"
+   },
+   {
+    "grade": 5,
+    "n": 96,
+    "topic": "Direct and inverse proportion",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/96_direct-and-inverse-proportion.pdf",
+    "v": "https://www.youtube.com/watch?v=s4dV4CRgbxc",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/96.pdf"
+   },
+   {
+    "grade": 5,
+    "n": 107,
+    "topic": "Area of a sector and length of an arc",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/107_area-of-sector-and-length-of-arcs.pdf",
+    "v": "https://www.youtube.com/watch?v=gfrNAutGEkw",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/107.pdf"
+   },
+   {
+    "grade": 7,
+    "n": 88,
+    "topic": "Inequalities: shading regions",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/88_inequalities-regions.pdf",
+    "v": "https://www.youtube.com/watch?v=P6dQjBro8XY",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/88.pdf"
+   },
+   {
+    "grade": 7,
+    "n": 90,
+    "topic": "Circle theorems",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/90_circle-theorems.pdf",
+    "v": "https://www.youtube.com/watch?v=BDqELk2xCPU",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/90.pdf"
+   },
+   {
+    "grade": 7,
+    "n": 91,
+    "topic": "Cumulative frequency and box plots",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/91_cumulative-frequency-and-box-plots.pdf",
+    "v": "https://www.youtube.com/watch?v=JAyYsEfp_HA",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/91.pdf"
+   },
+   {
+    "grade": 7,
+    "n": 93,
+    "topic": "Recurring decimals",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/93_recurring-decimals-into-fractions.pdf",
+    "v": "https://www.youtube.com/watch?v=RnT5sVyFvZo",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/93.pdf"
+   },
+   {
+    "grade": 7,
+    "n": 94,
+    "topic": "Fractional and negative indices",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/94_fractional-and-negative-indices.pdf",
+    "v": "https://www.youtube.com/watch?v=mfrvdCngvq0",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/94.pdf"
+   },
+   {
+    "grade": 7,
+    "n": 95,
+    "topic": "Surds",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/95_surds.pdf",
+    "v": "https://www.youtube.com/watch?v=yiW2rJeupx4",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/95.pdf"
+   },
+   {
+    "grade": 7,
+    "n": 97,
+    "topic": "Upper and lower bounds",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/97_upper-and-lower-bounds.pdf",
+    "v": "https://www.youtube.com/watch?v=0W0C3KQDyVg",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/97.pdf"
+   },
+   {
+    "grade": 7,
+    "n": 98,
+    "topic": "Using the quadratic formula",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/98_quadratic-formula.pdf",
+    "v": "https://www.youtube.com/watch?v=aeA5L-4SrmQ",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/98.pdf"
+   },
+   {
+    "grade": 7,
+    "n": 99,
+    "topic": "Algebraic fractions",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/99_algebraic-fractions.pdf",
+    "v": "https://www.youtube.com/watch?v=EAGkRe3BjT4",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/99.pdf"
+   },
+   {
+    "grade": 7,
+    "n": 100,
+    "topic": "Harder rearranging formulae",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/100_more-difficult-rearranging-formulae.pdf",
+    "v": "https://www.youtube.com/watch?v=xwGddZm2MWI",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/100.pdf"
+   },
+   {
+    "grade": 7,
+    "n": 101,
+    "topic": "Simultaneous equations with a quadratic",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/101_simultaneous-equations-with-a-quadratic.pdf",
+    "v": "https://www.youtube.com/watch?v=Pd14gmRwaYs",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/101.pdf"
+   },
+   {
+    "grade": 7,
+    "n": 102,
+    "topic": "Transforming graphs",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/102_transformation-of-graphs.pdf",
+    "v": "https://www.youtube.com/watch?v=zJ9PD-y1lWY",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/102.pdf"
+   },
+   {
+    "grade": 7,
+    "n": 103,
+    "topic": "Enlargement with a negative scale factor",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/103_enlargement_negative-scale-factor.pdf",
+    "v": "https://www.youtube.com/watch?v=uryYrrgwF9k",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/103.pdf"
+   },
+   {
+    "grade": 7,
+    "n": 104,
+    "topic": "Sine rule, cosine rule and area of a triangle",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/104_sine-and-cosine-rules-area-of-triangles-using-c2bdab-sin-c.pdf",
+    "v": "https://www.youtube.com/watch?v=I8LI7wPSvNI",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/104.pdf"
+   },
+   {
+    "grade": 7,
+    "n": 105,
+    "topic": "3D Pythagoras",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/105_3d-pythagoras.pdf",
+    "v": "https://www.youtube.com/watch?v=Fk0Z-ArGMxE",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/105.pdf"
+   },
+   {
+    "grade": 7,
+    "n": 106,
+    "topic": "Spheres and cones",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/106_spheres-and-cones.pdf",
+    "v": "https://www.youtube.com/watch?v=tt4RT19KXHE",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/106.pdf"
+   },
+   {
+    "grade": 7,
+    "n": 108,
+    "topic": "Vectors",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/108_vectors.pdf",
+    "v": "https://www.youtube.com/watch?v=Sp1oJSsrB94",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/108.pdf"
+   },
+   {
+    "grade": 7,
+    "n": 109,
+    "topic": "Histograms",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/109_histograms.pdf",
+    "v": "https://www.youtube.com/watch?v=PoCUYBz18L8",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/109.pdf"
+   },
+   {
+    "grade": 7,
+    "n": 110,
+    "topic": "Stratified sampling",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/110_stratified-sampling.pdf",
+    "v": "https://www.youtube.com/watch?v=ZYpPcbVQGc8",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/110.pdf"
+   },
+   {
+    "grade": 7,
+    "n": 111,
+    "topic": "Algebraic proof",
+    "q": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/111_proof.pdf",
+    "v": "https://www.youtube.com/watch?v=DxODoNGetVY",
+    "a": "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/111.pdf"
+   },
+   {
+    "grade": 9,
+    "n": 0,
+    "topic": "Completing the square",
+    "q": "",
+    "v": "",
+    "a": "",
+    "page": "https://www.mathsgenie.co.uk/completing-the-square.html"
+   },
+   {
+    "grade": 9,
+    "n": 0,
+    "topic": "Quadratic sequences: nth term",
+    "q": "",
+    "v": "",
+    "a": "",
+    "page": "https://www.mathsgenie.co.uk/quadratic-nth-term.html"
+   },
+   {
+    "grade": 9,
+    "n": 0,
+    "topic": "Quadratic inequalities",
+    "q": "",
+    "v": "",
+    "a": "",
+    "page": "https://www.mathsgenie.co.uk/quadratic-inequalities.html"
+   },
+   {
+    "grade": 9,
+    "n": 0,
+    "topic": "Velocity time graphs",
+    "q": "",
+    "v": "",
+    "a": "",
+    "page": "https://www.mathsgenie.co.uk/velocity-time-graphs.html"
+   },
+   {
+    "grade": 9,
+    "n": 0,
+    "topic": "Proof of the circle theorems",
+    "q": "",
+    "v": "",
+    "a": "",
+    "page": "https://www.mathsgenie.co.uk/proof-of-circle-theorems.html"
+   },
+   {
+    "grade": 9,
+    "n": 0,
+    "topic": "Perpendicular lines and the equation of a tangent",
+    "q": "",
+    "v": "",
+    "a": "",
+    "page": "https://www.mathsgenie.co.uk/equation-of-tangent.html"
+   }
+  ]
+ },
  "curriculum": {
   "Bhavin": {
    "Questions": [
@@ -2025,6 +2783,88 @@
      "key": "guide",
      "path": "files/Jaimin_Year10_Word_Power_Revision_Guide.pdf",
      "url": "https://drive.google.com/file/d/1EKxxmxjOZj1qJiOL5pfmYJHyqcPQ8Pxw/view",
+     "about": "Every topic in full, must know lists, exam technique, key terms table, written questions with space to answer, mark schemes at the back. Opens as a PDF. Single or double-sided both work."
+    }
+   ]
+  },
+  {
+   "student": "Bhavin",
+   "subject": "English writing toolkit",
+   "term": "Autumn 2",
+   "year": "Year 8",
+   "file": "decks/bhavin-y8-writing-toolkit.json",
+   "deck_id": "bhavin-y8-writing-toolkit",
+   "date": null,
+   "when": "Use in any English writing task",
+   "n_cards": 32,
+   "level": "",
+   "units": [
+    "The plan: pre-plan your opening and ending",
+    "Latin openers and Roman sayings",
+    "Endings: famous quotes",
+    "Using power words"
+   ],
+   "pdfs": [
+    {
+     "label": "Cards to cut out",
+     "key": "flashcards",
+     "path": "files/Bhavin_Year8_English_writing_toolkit_Long_Flashcards.pdf",
+     "url": null,
+     "about": "32 topic cards, 4 per A4 sheet: key points, worked examples, watch outs, grade 9 tips. Opens as a PDF. Print double-sided and cut out."
+    },
+    {
+     "label": "Quick question cards",
+     "key": "quick",
+     "path": "files/Bhavin_Year8_English_writing_toolkit_Quick_Cards.pdf",
+     "url": null,
+     "about": "71 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards. Opens as a PDF. Print double-sided and cut out."
+    },
+    {
+     "label": "Revision guide",
+     "key": "guide",
+     "path": "files/Bhavin_Year8_English_writing_toolkit_Revision_Guide.pdf",
+     "url": null,
+     "about": "Every topic in full, must know lists, exam technique, key terms table, written questions with space to answer, mark schemes at the back. Opens as a PDF. Single or double-sided both work."
+    }
+   ]
+  },
+  {
+   "student": "Jaimin",
+   "subject": "English writing toolkit",
+   "term": "Autumn 2",
+   "year": "Year 10",
+   "file": "decks/jaimin-y10-writing-toolkit.json",
+   "deck_id": "jaimin-y10-writing-toolkit",
+   "date": null,
+   "when": "Practise all year; Paper 2 is sat at the end of Year 11",
+   "n_cards": 32,
+   "level": "gcse",
+   "units": [
+    "The plan: pre-plan your opening and ending",
+    "Latin openers and Roman sayings",
+    "Endings: famous quotes",
+    "Using power words"
+   ],
+   "pdfs": [
+    {
+     "label": "Cards to cut out",
+     "key": "flashcards",
+     "path": "files/Jaimin_Year10_English_writing_toolkit_Long_Flashcards.pdf",
+     "url": null,
+     "about": "32 topic cards, 4 per A4 sheet: key points, worked examples, watch outs, grade 9 tips. Opens as a PDF. Print double-sided and cut out."
+    },
+    {
+     "label": "Quick question cards",
+     "key": "quick",
+     "path": "files/Jaimin_Year10_English_writing_toolkit_Quick_Cards.pdf",
+     "url": null,
+     "about": "71 one-fact cards, 8 per A4 sheet: question on the front, answer and reason on the back, then key term cards. Opens as a PDF. Print double-sided and cut out."
+    },
+    {
+     "label": "Revision guide",
+     "key": "guide",
+     "path": "files/Jaimin_Year10_English_writing_toolkit_Revision_Guide.pdf",
+     "url": null,
      "about": "Every topic in full, must know lists, exam technique, key terms table, written questions with space to answer, mark schemes at the back. Opens as a PDF. Single or double-sided both work."
     }
    ]

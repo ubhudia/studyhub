@@ -219,6 +219,7 @@ body.stu #stuCrumb,body.dash #homeBtn{background:rgba(255,255,255,.18)}
 .ygo{font:700 13px Lexend,sans-serif;background:var(--dc);color:#fff;border-radius:8px;padding:6px 10px;text-decoration:none}
 .yq{margin:0 0 10px}.yq textarea{width:100%;box-sizing:border-box;margin-top:4px;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line)}
 .mtbl{width:100%;border-collapse:collapse}.mtbl th,.mtbl td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:middle}.mtbl input{width:4.2em;padding:6px}.mrow{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}
+.prac{list-style:none;padding:0;margin:6px 0 10px}.prac li{padding:8px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.plinks{display:inline-flex;gap:12px;margin-left:auto}.plinks a{color:var(--dc);font-weight:700}
 .ysoon{font-size:12px;color:var(--mute)}
 .subj{display:flex;align-items:center;gap:10px;padding:12px 14px;border:2px solid var(--line);border-left:6px solid var(--dc);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s}
 .subj:hover,.subj:focus-visible{border-color:var(--dc);box-shadow:0 4px 14px rgba(0,0,0,.12);transform:translateY(-1px);outline:none}
@@ -305,6 +306,7 @@ body.stu #stuCrumb,body.dash #homeBtn{background:rgba(255,255,255,.18)}
   <div class="panel"><div class="tophead"><h2>Multiple choice test</h2><button data-print="mock">Print</button></div><div id="mockArea"></div></div>
   <div class="panel" id="writtenWrap"><div class="tophead"><h2>Written test</h2><button data-print="written">Print</button></div>
     <p>The same paper each time, at the length of the real written part. Write your answer on paper, then open the mark scheme and give yourself a mark for each point you made.</p><div id="writtenList"></div></div>
+  <div class="panel" id="practiceWrap" hidden><h2>Practice by topic</h2><p class="small" id="practiceNote"></p><div id="practiceArea"></div></div>
 </section>
 <section id="v-guide" hidden><div class="panel guide" id="guideArea"></div></section>
 <section id="v-print" hidden>
@@ -924,6 +926,24 @@ function drawGuide() {
 }
 
 /* ---------- print-ready files in Google Drive */
+function drawPractice() {
+  const mp = INDEX.maths_practice || {}, w = $('#practiceWrap');
+  if (!w) return;
+  if (D.subject !== 'Maths' || !mp.topics) { w.hidden = true; return; }
+  const [lo, hi] = (mp.ranges || {})[D.student] || [3, 9], ts = mp.topics.filter(t => t.grade >= lo && t.grade <= hi);
+  const text = (D.units.map(u => u.name).join(' ') + ' ' + D.cards.map(c => c.title + ' ' + c.question).join(' ')).toLowerCase();
+  const stop = new Set(['and', 'the', 'with', 'from', 'using', 'harder', 'drawing', 'solving', 'area', 'graphs', 'equations', 'numbers']);
+  const hit = t => t.topic.toLowerCase().replace(/[^a-z ]/g, ' ').split(' ').filter(x => x.length > 3 && !stop.has(x)).some(x => text.includes(x));
+  const gl = g => g === 9 ? 'Grades 8 and 9' : g === 7 ? 'Grades 6 and 7' : 'Grade ' + g;
+  const link = (u, l) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${l}</a>` : '';
+  const row = t => `<li><b>${esc(t.topic)}</b> <span class="small">${gl(t.grade)}</span><span class="plinks">${t.page ? link(t.page, 'Notes, video and questions') : [link(t.v, 'Video'), link(t.q, 'Questions'), link(t.a, 'Answers')].filter(Boolean).join('')}</span></li>`;
+  const now = ts.filter(hit), grades = [...new Set(ts.map(t => t.grade))];
+  $('#practiceNote').textContent = 'Watch the video, try the question sheet on paper, then mark it with the answers. ' + (mp.note || '');
+  $('#practiceArea').innerHTML = (now.length ? `<h3>Topics in this deck</h3><ul class="prac">${now.map(row).join('')}</ul>` : '') +
+    grades.map(g => `<details class="how"><summary>All ${gl(g).toLowerCase()} topics (${ts.filter(t => t.grade === g).length})</summary><ul class="prac">${ts.filter(t => t.grade === g).map(row).join('')}</ul></details>`).join('') +
+    '<p class="small">From the St Paul\'s Maths GCSE revision index, which links to Mr Barton Maths, YouTube and Maths Genie.</p>';
+  w.hidden = false;
+}
 function drawDownloads() {
   const files = D.entry.pdfs || [], pages = INDEX.hosting === 'pages', f = k => files.find(x => x.key === k);
   const pdf = x => !x ? '' : pages ? `<a class="btnlink plink" href="${esc(x.path)}" target="_blank" rel="noopener">Print</a>` : x.url ? `<a class="btnlink plink" href="${esc(x.url)}" rel="noopener">Print</a>` : '<span class="small">Not uploaded yet</span>';
@@ -1136,6 +1156,7 @@ function route() {
   views.forEach(x => $('#v-' + x).hidden = x !== v);
   if (v === 'progress' && D) drawStats();
   if (v === 'today' && D) drawPlan();
+  if (v === 'tests' && D) drawPractice();
   if (v === 'progress') { $('#resetWho').textContent = $('#studentSel').value; $('#resetAsk').hidden = true; }
   document.querySelectorAll('nav a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
 }
